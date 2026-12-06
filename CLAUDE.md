@@ -21,7 +21,7 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
    - `window.claude.use('sample')`: the AI assistant, "Import text or screenshot", image upload.
    - `window.claude.use('dictation')`: the mic button.
    These only work when the app runs on claude.ai. Outside claude.ai they resolve to null
-   and the app falls back gracefully (assistant disabled, mic hidden). Keep that fallback.
+   and the app falls back gracefully (AI bar hidden with a tip, mic hidden). Keep that fallback.
 4. **Plan first for big changes.** Before any big change (new feature, refactor,
    solver or scoring change, data format change), show a short plan and wait for the
    user's OK. Small fixes can go ahead.
@@ -29,22 +29,25 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
 ## Architecture (all inside the single `<script>` block)
 
 ### 1. Input parsing
-- `SLOT` regex finds sessions like `Mon 10-12` or `ב 10:30-12`. `slots()` turns them into
-  `{d, s, e}` (day index 0=Sun..5=Fri, start and end in minutes from midnight).
+- `SLOT` regex finds sessions: a day (English, Hebrew name like `שני`, or Hebrew letter like `ב`)
+  plus a time range. `times()` reads 10-12, 10:30-12, 10.30-12, 4pm-6pm, 4-6pm, `9 to 11`, `9 עד 11`.
+  Bare 1-6 means afternoon (4-6 = 16:00-18:00). `slots()` returns `{d, s, e}` (day 0=Sun..5=Fri, minutes).
 - `parseCourses(text)`: a line without `:` is a course name. A line with `:` is a component
   (Lecture, Tutorial...). Groups are split by `|`, sessions by `,`, lecturer in `( )`.
-  Returns `{courses, errs}`; errors show under the textarea.
+  Returns `{courses, errs, lines}`. `lines` drives the live "What I understood" preview
+  (`previewHTML`) and the red "N lines ignored" banner. `dayCount` flags "Sun, Tue 10-12" (day with no time).
 - `parseFixed(text)`: `Name: Day H-H, Day H-H`, one commitment per line.
 - `prefs()`: reads the Preferences step (morning/late/any, few days, no gaps,
   min start, max end, liked and avoided lecturers). Free days live in the `free` Set.
 
-### 2. Solver (`solve()`)
-- Builds one "component" per course part, keeping only groups that fit the start/end
-  window and do not clash with fixed commitments.
-- If any component has zero valid groups, it shows a clear message and stops.
-- Sorts components by fewest options first, then runs a depth-first search (DFS)
-  with backtracking. It skips any group that clashes with what is already picked.
-- Safety cap: 400,000 search nodes. Keeps only the top 5 results by penalty.
+### 2. Solver (`solve()`, `buildComps()`, `search()`, `explain()`)
+- `buildComps()` makes one "component" per course part. `groupWhy()` lists what blocks each group.
+  Hard rules: start/finish window, fixed commitments, free days (unless "Nice to have" is ticked).
+- `search()` sorts components by fewest options, then runs a depth-first search with backtracking.
+  Cap: 400,000 nodes in `solve()`. Keeps the top 5 by penalty, or stops at the first fit (`firstOnly`).
+- No result: `explain()` gives plain-words reasons (blocked groups, or course pairs that always clash)
+  and up to 3 suggestions, each re-checked with `fits()`. Time and free-day suggestions have Apply buttons;
+  fixed commitments and courses are only suggested, never edited.
 
 ### 3. Scoring (`score()`, `scoreOf()`, `BADGES`)
 - Penalty-based: lower is better. Inputs: gap minutes, number of campus days,
@@ -66,7 +69,9 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
 - `S` holds current state. `snapshot()` / `load()` / `save()` sync with
   `localStorage` key `schedule-builder-v3-en` (dark mode: `...-dark`).
 - Any input change calls `go()` (250ms debounce) which re-solves and saves.
-- Starts with `SAMPLE` data. The first assistant message clears it (`isSample`).
+- Starts with `SAMPLE` data (`isSample`). "Start my own schedule" clears it. "Start over" and
+  "Load example" replace data with a 7-second Undo toast (`replaceAll`, `undoToast`).
+- Off claude.ai, `body.noai` hides the AI bar and shows a short tip instead.
 
 ### AI assistant (claude.ai only)
 - Chat bar sends the current state plus the message to `sample(...)` and expects JSON
