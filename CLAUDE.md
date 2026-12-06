@@ -1,0 +1,76 @@
+# Schedule Builder: project context
+
+A web app that builds the best weekly timetable for university students.
+The student enters course groups, fixed commitments and preferences.
+The app finds clash-free combinations, scores them and shows the top 5.
+An AI assistant (text and voice) can fill in the inputs from a free-text message.
+
+## Rules
+
+1. **One file only.** Keep everything in ONE self-contained `index.html`.
+   HTML, CSS and JS stay inline. No build step, no extra JS or CSS files, no npm packages.
+   (Google Fonts via `<link>` is the only external resource today.)
+2. **English UI, bilingual parsing.** All UI text is in English.
+   Parsing must keep accepting Hebrew input too:
+   - Hebrew day letters `א ב ג ד ה ו` (Sun to Fri) in the `SLOT` regex and `HEB` array.
+   - Hebrew keywords in `KW` (icon guessing).
+   - The Arabic/Hebrew comma `،` in `list()`.
+   - The assistant prompt that says messages may be in English or Hebrew.
+   Do not remove these when refactoring.
+3. **Do NOT change or remove the `window.claude` calls.**
+   - `window.claude.use('sample')`: the AI assistant, "Import text or screenshot", image upload.
+   - `window.claude.use('dictation')`: the mic button.
+   These only work when the app runs on claude.ai. Outside claude.ai they resolve to null
+   and the app falls back gracefully (assistant disabled, mic hidden). Keep that fallback.
+4. **Plan first for big changes.** Before any big change (new feature, refactor,
+   solver or scoring change, data format change), show a short plan and wait for the
+   user's OK. Small fixes can go ahead.
+
+## Architecture (all inside the single `<script>` block)
+
+### 1. Input parsing
+- `SLOT` regex finds sessions like `Mon 10-12` or `ב 10:30-12`. `slots()` turns them into
+  `{d, s, e}` (day index 0=Sun..5=Fri, start and end in minutes from midnight).
+- `parseCourses(text)`: a line without `:` is a course name. A line with `:` is a component
+  (Lecture, Tutorial...). Groups are split by `|`, sessions by `,`, lecturer in `( )`.
+  Returns `{courses, errs}`; errors show under the textarea.
+- `parseFixed(text)`: `Name: Day H-H, Day H-H`, one commitment per line.
+- `prefs()`: reads the Preferences step (morning/late/any, few days, no gaps,
+  min start, max end, liked and avoided lecturers). Free days live in the `free` Set.
+
+### 2. Solver (`solve()`)
+- Builds one "component" per course part, keeping only groups that fit the start/end
+  window and do not clash with fixed commitments.
+- If any component has zero valid groups, it shows a clear message and stops.
+- Sorts components by fewest options first, then runs a depth-first search (DFS)
+  with backtracking. It skips any group that clashes with what is already picked.
+- Safety cap: 400,000 search nodes. Keeps only the top 5 results by penalty.
+
+### 3. Scoring (`score()`, `scoreOf()`, `BADGES`)
+- Penalty-based: lower is better. Inputs: gap minutes, number of campus days,
+  sessions on wanted-free days, missed or avoided lecturers, hours after 14:00
+  (morning pref) or before 10:00 (late pref). Weights grow when a preference is checked.
+- `scoreOf()` maps penalty to a 5..100 "match" score for the ring.
+- `BADGES` are pass/fail checks (Zero gaps, Long weekend, etc.). A newly earned badge
+  triggers a toast and confetti (`celebrate()`).
+
+### 4. Rendering (`render()`)
+- Tabs for Best match + options, the score board with ring and badges,
+  a 6-day week grid with absolutely positioned blocks (56px per hour),
+  "why" pills that explain the result, and a legend of chosen groups.
+- Colors and icons per item come from `style()`: user override in `S.styles`,
+  else palette color by index and an icon guessed from the name.
+- Themes (`THEMES`), fonts (`FONTS`) and dark mode set CSS variables on `:root`.
+
+### State and persistence
+- `S` holds current state. `snapshot()` / `load()` / `save()` sync with
+  `localStorage` key `schedule-builder-v3-en` (dark mode: `...-dark`).
+- Any input change calls `go()` (250ms debounce) which re-solves and saves.
+- Starts with `SAMPLE` data. The first assistant message clears it (`isSample`).
+
+### AI assistant (claude.ai only)
+- Chat bar sends the current state plus the message to `sample(...)` and expects JSON
+  `{courses, fixed, prefs, reply}`. `FORMAT` describes the text format to the model.
+- Paste/screenshot import converts university timetable text or an image into the
+  COURSES format.
+- Dictation streams partial text into the input and auto-submits when recording stops.
