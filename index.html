@@ -269,7 +269,7 @@ dialog#shareDlg::backdrop{background:rgba(20,20,30,.4)}#shareDlg h3{font-size:18
   <h3 id="icsT">Export to calendar</h3>
   <p class="hint">Weekly recurring events for <b id="icsWhich">Best match</b> (courses only). In Google Calendar, import the file from Settings, Import &amp; export.</p>
   <div class="grid2"><label>Semester start<input type="date" id="semS"></label><label>Semester end<input type="date" id="semE"></label></div>
-  <div class="err" id="icsErr"></div>
+  <p class="hint" id="icsNote" hidden>Downloads are blocked inside claude.ai. Copy the text, paste it into a text editor and save it as <b>schedule.ics</b>. Or use the public copy of the app, where the download works.</p><div class="err" id="icsErr"></div>
   <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghostbtn" type="submit" value="cancel">Cancel</button><button class="ghostbtn" type="button" id="icsCopy">Copy file text</button><button class="smallbtn" type="button" id="icsGo">Download .ics</button></div>
 </form></dialog>
 <dialog id="shareDlg" aria-labelledby="shT"><form method="dialog">
@@ -570,7 +570,7 @@ const icsBuild=()=>{const r=results[sel],ds=v=>{const [y,m,d]=(v||'').split('-')
   if(!s||!e){$('icsErr').textContent='Pick a start and an end date.';return null}
   if(e<s){$('icsErr').textContent='The end date is before the start date.';return null}
   save();const x=icsText(r,s,e);if(!x.count){$('icsErr').textContent='No classes fall between these dates.';return null}return x};
-$('icsBtn').addEventListener('click',()=>{if(!results[sel]){toast('Build a schedule first');return}$('icsWhich').textContent=sel?`Option ${sel+1}`:'Best match';$('icsErr').textContent='';$('icsDlg').showModal()});
+$('icsBtn').addEventListener('click',()=>{if(!results[sel]){toast('Build a schedule first');return}$('icsWhich').textContent=sel?`Option ${sel+1}`:'Best match';$('icsErr').textContent='';const inC=/claude/i.test(location.hostname);$('icsGo').hidden=inC;$('icsCopy').className=inC?'smallbtn':'ghostbtn';$('icsNote').hidden=!inC;$('icsDlg').showModal()});
 $('icsGo').addEventListener('click',()=>{const x=icsBuild();if(!x)return;
   try{const url=URL.createObjectURL(new Blob([x.text],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`schedule-option-${sel+1}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
     $('icsDlg').close();toast(icon('check')+` Calendar file ready: ${x.count} weekly events`)}catch(e){$('icsErr').textContent='Download was blocked here. Use "Copy file text" and save it as a .ics file.'}});
