@@ -73,6 +73,17 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
   "Load example" replace data with a 7-second Undo toast (`replaceAll`, `undoToast`).
 - Off claude.ai, `body.noai` hides the AI bar and shows a short tip instead.
 
+### Share and compare
+- Share link = page address + `#s=<code>`. Code: `z` + base64url(deflate-raw(JSON)), or `j` + base64url(JSON)
+  on old browsers. JSON v1: `{v:1, n?, p:[[course,type,lecturer,[[d,s,e]...]]...], f?:[[name,[[d,s,e]...]]...]}`.
+  The `#` part never reaches a server. Keep v1 links readable if the format changes (bump `v`).
+- `SHARE_BASE` (GitHub Pages) is used when the page has no shareable address (claude.ai, file://).
+- Every link is untrusted input: `cleanShare()` validates and trims it. Always escape its text.
+- Opening a link shows a read-only view (`viewing`, `renderView()`); it never touches the student's own data.
+- "Compare with friends": up to 3 friends, saved in `localStorage` key `...-friends`.
+  `freeTogether()` finds common free slots inside the student's start/finish hours; `weekGrid()` draws
+  friends' busy time (hatched) and green "Free together" bands.
+
 ### AI assistant (claude.ai only)
 - Chat bar sends the current state plus the message to `sample(...)` and expects JSON
   `{courses, fixed, prefs, reply}`. `FORMAT` describes the text format to the model.
