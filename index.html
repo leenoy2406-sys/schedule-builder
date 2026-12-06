@@ -143,6 +143,14 @@ input[type=color]{width:38px;height:30px;padding:2px;border-radius:8px;border:1p
  .topline{align-items:stretch}.tabs{flex:1}
 }
 .weekwrap{overflow-x:auto;border-radius:15px}
+.tools{display:flex;gap:8px;flex:none}
+dialog#icsDlg{border:1px solid var(--line);border-radius:18px;background:var(--bg);color:var(--ink);padding:20px;width:min(440px,calc(100% - 32px));box-shadow:0 20px 60px rgba(0,0,0,.25)}
+dialog#icsDlg::backdrop{background:rgba(20,20,30,.4)}
+#icsDlg h3{font-size:18px;margin-bottom:6px}
+#icsDlg .grid2 label{font-size:11px;color:var(--soft);font-weight:700}
+#icsDlg input{display:block;width:100%;margin-top:4px;padding:9px;border:1px solid var(--line);border-radius:10px;background:var(--card2);color:inherit}
+:root[data-theme=dark] #icsDlg input{color-scheme:dark}
+@media(max-width:820px){#icsBtn span{display:none}}
 @media(max-width:820px){.week{min-width:700px}}
 </style>
 </head>
@@ -165,7 +173,8 @@ input[type=color]{width:38px;height:30px;padding:2px;border-radius:8px;border:1p
 <main class="wrap">
   <section class="panel schedule" id="schedSec">
     <div class="topline"><div class="tabs" id="tabs" role="tablist"></div>
-      <button class="ghostbtn" id="copyBtn" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span id="copyTxt">Copy</span></button></div>
+      <div class="tools"><button class="ghostbtn" id="icsBtn" type="button" aria-label="Export to calendar"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span>Export to calendar</span></button>
+      <button class="ghostbtn" id="copyBtn" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span id="copyTxt">Copy</span></button></div></div>
     <div id="out"></div>
   </section>
 
@@ -211,6 +220,13 @@ input[type=color]{width:38px;height:30px;padding:2px;border-radius:8px;border:1p
   </aside>
 </main>
 </div>
+<dialog id="icsDlg" aria-labelledby="icsT"><form method="dialog">
+  <h3 id="icsT">Export to calendar</h3>
+  <p class="hint">Weekly recurring events for <b id="icsWhich">Best match</b> (courses only). In Google Calendar, import the file from Settings, Import &amp; export.</p>
+  <div class="grid2"><label>Semester start<input type="date" id="semS"></label><label>Semester end<input type="date" id="semE"></label></div>
+  <div class="err" id="icsErr"></div>
+  <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghostbtn" type="submit" value="cancel">Cancel</button><button class="ghostbtn" type="button" id="icsCopy">Copy file text</button><button class="smallbtn" type="button" id="icsGo">Download .ics</button></div>
+</form></dialog>
 <canvas id="fx" aria-hidden="true"></canvas><div id="toastBox"></div>
 
 <script>
@@ -256,6 +272,7 @@ const SLOT=/(Sun|Mon|Tue|Wed|Thu|Fri|[אבגדהו])[a-z'׳.]*\s*(\d{1,2}(?::\d{
 const dayIdx=t=>{const h=HEB.indexOf(t);return h>=0?h:DAYS.findIndex(d=>d.toLowerCase()===t.slice(0,3).toLowerCase())};
 const slots=str=>{const r=[];for(const m of str.matchAll(SLOT)){const s=toMin(m[2]),e=toMin(m[3]);const d=dayIdx(m[1]);if(e>s&&d>=0)r.push({d,s,e})}return r};
 const ink=hex=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;return (r*299+g*587+b*114)/1000>150?'#1d1b3a':'#fff'};
+function semDefaults(){const iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,s=new Date();s.setHours(0,0,0,0);s.setDate(s.getDate()+((7-s.getDay())%7||7));const e=new Date(s);e.setDate(e.getDate()+89);return {s:iso(s),e:iso(e)}}// next Sunday, to Friday of week 13
 let S={...SAMPLE},free=new Set(),results=[],sel=0;
 
 function parseCourses(txt){
@@ -381,12 +398,13 @@ let o='';for(let h=7;h<=12;h++)o+=`<option value="${h*60}">${h}:00</option>`;$('
 o='';for(let h=14;h<=22;h++)o+=`<option value="${h*60}">${h}:00</option>`;$('maxE').innerHTML=o;
 $('freeDays').innerHTML=DAYN.map((n,d)=>`<button type="button" class="chip" aria-pressed="false" data-d="${d}">${n}</button>`).join('');
 const KEY='schedule-builder-v3-en';
-const snapshot=()=>({c:$('courses').value,f:$('fixed').value,p:prefs().pref,fd:$('fewDays').checked,ng:$('noGaps').checked,free:[...free],minS:$('minS').value,maxE:$('maxE').value,like:$('like').value,avoid:$('avoid').value,styles:S.styles,isSample:!!S.isSample,theme:S.theme,font:S.font});
+const snapshot=()=>({c:$('courses').value,f:$('fixed').value,p:prefs().pref,fd:$('fewDays').checked,ng:$('noGaps').checked,free:[...free],minS:$('minS').value,maxE:$('maxE').value,like:$('like').value,avoid:$('avoid').value,styles:S.styles,isSample:!!S.isSample,theme:S.theme,font:S.font,semS:$('semS').value,semE:$('semE').value});
 function save(){try{localStorage.setItem(KEY,JSON.stringify(snapshot()))}catch(e){}}
 function load(st){const pT=S.theme,pF=S.font;S={...SAMPLE,...st,styles:{...(st.styles||{})}};S.isSample=st.isSample??(st.c===SAMPLE.c&&st.f===SAMPLE.f);S.theme=st.theme||pT||'coral';S.font=st.font||pF||'friendly';applyLook();$('courses').value=S.c;$('fixed').value=S.f;
   document.querySelectorAll('[name=pref]').forEach(r=>r.checked=r.value===S.p);$('fewDays').checked=!!S.fd;$('noGaps').checked=!!S.ng;free=new Set(S.free||[]);
   document.querySelectorAll('#freeDays .chip').forEach(b=>b.setAttribute('aria-pressed',free.has(+b.dataset.d)));
-  $('minS').value=S.minS;$('maxE').value=S.maxE;$('like').value=S.like||'';$('avoid').value=S.avoid||''}
+  $('minS').value=S.minS;$('maxE').value=S.maxE;$('like').value=S.like||'';$('avoid').value=S.avoid||'';
+  const sd=semDefaults();$('semS').value=st.semS||$('semS').value||sd.s;$('semE').value=st.semE||$('semE').value||sd.e}
 let st0=SAMPLE;try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.c!=null)st0=s}catch(e){}
 load(st0);
 let t;const go=()=>{S.isSample=false;clearTimeout(t);t=setTimeout(()=>{solve();renderStyles();save()},250)};
@@ -398,6 +416,28 @@ $('resetBtn').addEventListener('click',()=>{load({...SAMPLE,theme:S.theme,font:S
 $('copyBtn').addEventListener('click',async()=>{const r=results[sel];if(!r)return;
   const txt=DAYS.map((_,d)=>{const it=r.pick.flatMap(p=>p.slots.filter(s=>s.d===d).map(s=>({s,x:`${fmt(s.s)}-${fmt(s.e)} ${p.course} (${p.type}${p.lect?', '+p.lect:''})`}))).sort((a,b)=>a.s.s-b.s.s);return it.length?`${DAYN[d]}:\n`+it.map(i=>'  '+i.x).join('\n'):''}).filter(Boolean).join('\n');
   try{await navigator.clipboard.writeText(txt);$('copyTxt').textContent='Copied!';toast(icon('check')+' Schedule copied to clipboard')}catch(e){$('copyTxt').textContent='Could not copy'}setTimeout(()=>$('copyTxt').textContent='Copy',1600)});
+// Export to calendar (.ics, RFC 5545): weekly recurring events in floating local time
+function icsText(r,start,end){
+  const p2=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}${p2(d.getMonth()+1)}${p2(d.getDate())}`,tm=m=>`T${p2(Math.floor(m/60))}${p2(m%60)}00`;
+  const escI=s=>String(s).replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/[,;]/g,c=>'\\'+c);
+  const enc=new TextEncoder(),fold=l=>{let out='',len=0;for(const ch of l){const b=enc.encode(ch).length;if(len+b>75){out+='\r\n ';len=1}out+=ch;len+=b}return out};
+  const stamp=new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Schedule Builder//EN','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:My schedule'];let k=0;
+  r.pick.forEach(p=>p.slots.forEach(s=>{const first=new Date(start);first.setDate(first.getDate()+(s.d-first.getDay()+7)%7);if(first>end)return;
+    L.push('BEGIN:VEVENT',`UID:sb-${stamp}-${k++}@schedule-builder`,`DTSTAMP:${stamp}`,`DTSTART:${ymd(first)}${tm(s.s)}`,`DTEND:${ymd(first)}${tm(s.e)}`,`RRULE:FREQ=WEEKLY;UNTIL=${ymd(end)}T235959`,
+      `SUMMARY:${escI(p.course+' · '+p.type)}`,`DESCRIPTION:${escI(`Group ${p.gi+1} of ${p.total}`+(p.lect?`\nLecturer: ${p.lect}`:''))}`,'END:VEVENT')}));
+  L.push('END:VCALENDAR');return {text:L.map(fold).join('\r\n')+'\r\n',count:k}}
+const icsBuild=()=>{const r=results[sel],ds=v=>{const [y,m,d]=(v||'').split('-').map(Number);return y?new Date(y,m-1,d):null},s=ds($('semS').value),e=ds($('semE').value);
+  $('icsErr').textContent='';if(!r){$('icsErr').textContent='Build a schedule first.';return null}
+  if(!s||!e){$('icsErr').textContent='Pick a start and an end date.';return null}
+  if(e<s){$('icsErr').textContent='The end date is before the start date.';return null}
+  save();const x=icsText(r,s,e);if(!x.count){$('icsErr').textContent='No classes fall between these dates.';return null}return x};
+$('icsBtn').addEventListener('click',()=>{if(!results[sel]){toast('Build a schedule first');return}$('icsWhich').textContent=sel?`Option ${sel+1}`:'Best match';$('icsErr').textContent='';$('icsDlg').showModal()});
+$('icsGo').addEventListener('click',()=>{const x=icsBuild();if(!x)return;
+  try{const url=URL.createObjectURL(new Blob([x.text],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`schedule-option-${sel+1}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
+    $('icsDlg').close();toast(icon('check')+` Calendar file ready: ${x.count} weekly events`)}catch(e){$('icsErr').textContent='Download was blocked here. Use "Copy file text" and save it as a .ics file.'}});
+$('icsCopy').addEventListener('click',async()=>{const x=icsBuild();if(!x)return;
+  try{await navigator.clipboard.writeText(x.text);$('icsDlg').close();toast(icon('check')+' Calendar text copied. Save it as schedule.ics')}catch(e){$('icsErr').textContent='Could not copy here.'}});
 const subs=()=>{const C=parseCourses($('courses').value).courses.length,F=new Set(parseFixed($('fixed').value).items.map(x=>x.name)).size;$('sub0').textContent=C?`${C} course${C>1?'s':''} added`:'Your course groups';$('sub1').textContent=F?`${F} weekly commitment${F>1?'s':''}`:'Work, workouts, hobbies'};
 const _rs=renderStyles;renderStyles=function(){_rs();subs()};
 const openStep=i=>{document.querySelectorAll('#steps .step').forEach((st,k)=>{st.classList.toggle('open',k===i);st.querySelector('.num').innerHTML=k<i?icon('check'):k+1});$('stepCount').textContent=`${i+1} of 5`;$('trackBar').style.width=`${(i+1)*20}%`};
