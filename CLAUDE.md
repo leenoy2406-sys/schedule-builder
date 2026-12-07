@@ -36,7 +36,11 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
   (Lecture, Tutorial...). Groups are split by `|`, sessions by `,`, lecturer in `( )`.
   Returns `{courses, errs, lines}`. `lines` drives the live "What I understood" preview
   (`previewHTML`) and the red "N lines ignored" banner. `dayCount` flags "Sun, Tue 10-12" (day with no time).
-- `parseFixed(text)`: `Name: Day H-H, Day H-H`, one commitment per line.
+- `SLOT_R` reads time-before-day (`10-12 Mon`, `10-12 יום ב`) when `SLOT` finds nothing. `unbullet()` strips
+  leading bullets. A colon with no digits after it is part of a course name (`Physics: Mechanics`).
+  A reversed range is read as pm only if it then lasts 9 hours or less (`9-5` = 9-17; `12-10` is an error).
+- `parseFixed(text)`: `Name: Day H-H, Day H-H`, one commitment per line. Without a colon, the text before
+  the first session is the name (`Gym Mon 18-20`, found by `firstSlotAt()`).
 - `prefs()`: reads the Preferences step (morning/late/any, few days, no gaps,
   min start, max end, liked and avoided lecturers). Free days live in the `free` Set.
 
@@ -90,3 +94,12 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
 - Paste/screenshot import converts university timetable text or an image into the
   COURSES format.
 - Dictation streams partial text into the input and auto-submits when recording stops.
+
+### Accessibility (keep it)
+- Text on the brand color uses `--on-brand`, set in `applyLook()` with `ink()`. Never hard-code `#fff` there.
+- Light `--soft` is `#6d6a75` (4.5:1 contrast). Tabs use roving tabindex with arrow keys; accordion
+  buttons carry `aria-expanded`; `#toastBox` is a polite live region; scroll areas have `tabindex="0"`.
+
+## Tests (dev tooling, not part of the app)
+- `node tests/parser.test.js`: 20 English, Hebrew and messy-format parser cases. Needs Playwright.
+  Run it after any parser change. Current result: 20/20.
