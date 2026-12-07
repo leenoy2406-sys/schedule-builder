@@ -88,6 +88,12 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
   `freeTogether()` finds common free slots inside the student's start/finish hours; `weekGrid()` draws
   friends' busy time (hatched) and green "Free together" bands.
 
+### Feedback card
+- `#fbBox`, shown once (localStorage `...-fb`) after the first real schedule; never on the sample,
+  a shared view or an error. `FEEDBACK` holds the Google Form URL and entry IDs. With entry IDs set,
+  the rating is POSTed in the background (`no-cors`); without them, the form opens in a new tab.
+  Only the rating and the optional comment are sent.
+
 ### AI assistant (claude.ai only)
 - Chat bar sends the current state plus the message to `sample(...)` and expects JSON
   `{courses, fixed, prefs, reply}`. `FORMAT` describes the text format to the model.

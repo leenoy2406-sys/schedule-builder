@@ -107,6 +107,8 @@ There's no server, no build step and no account.
 
 **Privacy:** your data is saved only in your browser (`localStorage`).
 Share links contain only what you choose to share.
+After your first schedule, a one-time card asks "How useful was this? 1-5". If you answer, only the
+rating and your optional comment go to the app's Google Form. No schedule, name or tracking data is sent.
 
 ## Roadmap
 

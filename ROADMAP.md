@@ -112,3 +112,5 @@ These are not features. They make the scores above real:
 - "Start my own schedule", Undo for destructive actions, AI bar hidden off claude.ai
 - Free days as a hard rule, with a "Nice to have" option
 - Share links and "Compare with friends" with green "Free together" bands
+- One-time "How useful was this? 1-5" feedback card, sent to a Google Form
+- Parser test suite (20 cases, 100%), accessibility fixes (0 axe issues), compact mobile banner
