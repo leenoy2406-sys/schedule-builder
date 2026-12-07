@@ -190,6 +190,106 @@ dialog#shareDlg::backdrop{background:rgba(20,20,30,.4)}#shareDlg h3{font-size:18
 .ai-off{display:none;margin:0;font-size:12px;color:var(--soft)}
 .noai #chatF,.noai .ai-only{display:none!important}.noai .ai-off{display:block}
 @media(max-width:820px){.week{min-width:700px}}
+
+/* ===== Figma refresh v2 ===== */
+.fview .av{flex:none!important;min-width:0!important}.tabs:empty{visibility:hidden}
+:root{--vio:#4d46c7;--vio-soft:#e6e4ff;--vio-ink:#38337f;--green:#15975c;--green-ink:#075d3c;--green-bg:#dff8e9;--green-line:#9edbb9;--sun:#ffd43b;--sun-ink:#332600}
+:root[data-theme=dark]{--vio-soft:#2c2a52;--vio-ink:#cfcbff;--green-ink:#9ee8c2;--green-bg:#183326;--green-line:#2f6b4c}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--vio-soft:#2c2a52;--vio-ink:#cfcbff;--green-ink:#9ee8c2;--green-bg:#183326;--green-line:#2f6b4c}}
+.logo{border-radius:14px 14px 5px 14px;box-shadow:5px 5px 0 var(--sun)}
+.ai-avatar{color:#fff;background:var(--brand);border-radius:13px 13px 4px 13px}
+.ai-off{display:none;align-items:center;gap:6px;margin:8px 2px 0;font-size:11.5px;color:var(--soft)}.noai .ai-off{display:flex}.ai-off svg.i{width:13px;height:13px;color:var(--brand)}
+/* toolbar */
+.tools{gap:6px}.tools .ghostbtn{min-height:36px;padding:8px 11px;border-radius:10px;font-size:12px;font-weight:700;background:var(--blocks);transition:transform .15s,border-color .15s,color .15s}
+.tools .ghostbtn:hover{transform:translateY(-1px);border-color:var(--brand);color:var(--brand)}
+@media(max-width:1100px){.tools .ghostbtn span{display:none}.tools .ghostbtn{padding:8px}}
+/* dialogs */
+dialog.dlg{position:fixed;border:2px solid var(--ink)!important;border-radius:18px 18px 5px 18px!important;background:var(--card)!important;padding:25px!important;width:min(480px,calc(100% - 32px))!important;box-shadow:7px 7px 0 var(--ink)!important}
+:root[data-theme=dark] dialog.dlg{box-shadow:7px 7px 0 var(--brand)!important;background:#20202a!important}
+dialog.dlg::backdrop{background:rgba(30,28,36,.48);backdrop-filter:blur(4px)}
+dialog.dlg[open]{animation:pop .2s both}
+.dlg h3{font-size:22px!important;font-weight:800}
+.dlg .hint{font-size:12.5px;margin:4px 0 16px}
+.dclose{position:absolute;right:14px;top:14px;padding:6px;border:0;border-radius:8px;background:transparent;color:var(--ink);display:grid}
+.dclose:hover{background:var(--chip)}
+.dmark{width:44px;height:44px;display:grid;place-items:center;margin-bottom:14px;border-radius:13px 13px 4px 13px;color:#fff;background:var(--brand)}.dmark.vio{background:var(--vio)}.dmark svg.i{width:22px;height:22px}
+.dlg .grid2 label,.dlg .fl{font-size:10px!important;font-weight:800!important;text-transform:uppercase;letter-spacing:.4px;color:var(--soft)}
+.dlg input:not([type=checkbox]){margin-top:6px!important;padding:10px!important;border-radius:9px!important;background:var(--field)!important;text-transform:none}
+.dlg .err:not(:empty){display:flex;align-items:center;gap:6px;margin-top:10px}
+.dlg .err:not(:empty)::before{content:'!';display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#d6335c;color:#fff;font-size:10px;font-weight:800;flex:none}
+.dacts{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}
+.btnp{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--ink);border-radius:10px;background:var(--ink);color:var(--bg);font-weight:800;font-size:12.5px;padding:9px 13px}
+.btng{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font-weight:700;font-size:12.5px;padding:9px 13px}
+.rofield{display:flex;align-items:center;gap:4px;margin-top:6px;padding:4px;border:1px solid var(--line);border-radius:10px;background:var(--field)}
+.rofield input{border:0!important;margin:0!important;background:transparent!important;padding:6px 6px!important;color:var(--soft)!important;outline:0;flex:1;min-width:0}
+.rofield button{flex:none;display:flex;align-items:center;gap:5px;padding:8px 11px;border:0;border-radius:8px;color:#fff;background:var(--vio);font-size:12px;font-weight:800}
+.dlg label.opt{margin:12px 0 4px}
+@media(max-width:430px){.dacts{flex-direction:column-reverse}.dacts button{width:100%}.dlg .grid2{grid-template-columns:1fr}}
+/* banners */
+.note.intro.ex{position:relative;min-height:78px;padding:14px 16px 14px 104px;margin:2px 4px 16px 0;color:var(--sun-ink);background:var(--sun);border:2px solid var(--sun-ink);border-radius:19px 19px 11px 11px;box-shadow:5px 5px 0 var(--sun-ink);overflow:hidden}
+.ex .stamp{min-width:0!important;flex:none!important;position:absolute;left:-12px;top:50%;margin-top:-16px;width:104px;padding:7px 6px;color:#fff;background:var(--brand);border:2px solid var(--sun-ink);text-align:center;font:800 13px Nunito,sans-serif;letter-spacing:1.4px;transform:rotate(-7deg)}
+.ex>span b{display:block;font:800 16px Nunito,sans-serif}.ex>span small{font-size:12px}
+.ex .smallbtn{background:var(--sun-ink);color:#fff;border:2px solid var(--sun-ink);padding:10px 13px}
+@media(max-width:820px){.note.intro.ex{padding:56px 13px 13px;display:block;box-shadow:4px 4px 0 var(--sun-ink)}.ex .stamp{top:12px;left:10px;margin:0}.ex .smallbtn{width:100%;justify-content:center;margin-top:10px}}
+.note.warn{border:0;border-left:4px solid #e03131;border-radius:3px 10px 10px 3px;padding:9px 12px}
+.note.warn .smallbtn{background:transparent;color:inherit;text-decoration:underline;padding:4px}
+.note.fview{color:#fff;background:var(--vio);border:0;border-radius:12px 12px 4px 12px;padding:10px 12px}
+.fview .av{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;color:var(--vio);background:#dcd9ff;font-weight:800}
+.fview>span small{display:block;opacity:.75;font-size:11px}
+.fview button{display:inline-flex;align-items:center;gap:5px;padding:7px 10px;border:1px solid rgba(255,255,255,.45)!important;border-radius:8px;color:#fff!important;background:transparent!important;font-size:12px;font-weight:700}
+/* week grid: friends + free together */
+.frb{border-top:0;margin:2px 4px;border:1px solid color-mix(in srgb,var(--vio) 35%,transparent);border-radius:6px;inset-inline:4px;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--vio) 14%,transparent) 0 5px,color-mix(in srgb,var(--vio) 3%,transparent) 5px 10px)}
+.frb span{inset-inline-end:auto;inset-inline-start:4px;padding:1px 5px;border-radius:4px;color:var(--vio-ink);background:var(--vio-soft);font-size:9px;font-weight:800}
+.freeb{z-index:2;inset-inline:5px;border:2px dashed #34a974;background:color-mix(in srgb,#90e4b9 22%,transparent);color:var(--green-ink);border-radius:8px;padding:5px 7px;pointer-events:none}
+.freeb span b{display:block;font-size:10.5px}
+.glegend{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px;font-size:11px;font-weight:600;color:var(--soft)}.glegend span{display:flex;align-items:center;gap:5px}.glegend i{width:10px;height:10px;border-radius:3px}
+.lg-fr{background:repeating-linear-gradient(135deg,#cbc7fa 0 3px,#f0efff 3px 6px)}.lg-free{border:1px dashed #21a368;background:#ddf7e9}
+/* shared free card */
+.freelist{display:flex;align-items:center;gap:13px;flex-wrap:wrap;margin-top:13px;padding:13px 15px;color:var(--green-ink);background:var(--green-bg);border:1px solid var(--green-line);border-radius:13px 13px 4px 13px}
+.freelist .ftitle{display:flex;align-items:center;gap:10px;min-width:220px;flex:1}
+.freelist .fic{width:34px;height:34px;flex:none;display:grid;place-items:center;border-radius:10px;color:#fff;background:var(--green)}
+.freelist h4{margin:0;font:800 14px Nunito,sans-serif}.freelist .hint{color:inherit;opacity:.75;margin:2px 0 0;font-size:11.5px}
+.freelist .chips{flex-basis:100%}.freelist .pill{background:var(--blocks);color:var(--green-ink);border-color:var(--green-line);font-weight:700}
+.freelist .btng{color:var(--green-ink);border-color:currentColor;padding:7px 11px;font-size:12px}
+/* compare card */
+.cmp{margin-top:13px;padding:15px;border:1px solid var(--line);border-style:solid;border-radius:13px;background:var(--card2)}
+.chead{display:flex;align-items:center;gap:10px}.chead .cic{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:11px 11px 3px 11px;color:#fff;background:var(--vio)}
+.chead h4{margin:0;font:800 15px Nunito,sans-serif}.chead p{margin:1px 0 0;font-size:12px;color:var(--soft)}.chead>div{flex:1}.ccount{font-size:11px;font-weight:800;color:var(--soft)}
+.cctl{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:12px;align-items:center}
+.linkadd{display:flex}.linkadd input{flex:1;min-width:0;margin:0!important;border-radius:9px 0 0 9px!important;border:1px solid var(--line);background:var(--blocks)!important;padding:9px 10px;color:inherit;font-size:13px}
+.linkadd button{flex:none;padding:0 15px;border:0;border-radius:0 9px 9px 0;color:#fff;background:var(--brand);font-weight:800;font-size:13px}
+.cmpmin{display:flex!important;align-items:center;gap:6px;margin:0!important;white-space:nowrap}.cmpmin[hidden]{display:none!important}
+.fchip{padding:4px 8px 4px 4px;border:0;color:var(--vio-ink);background:var(--vio-soft);font-weight:800}
+.fchip .ini{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--vio);font-size:11px}
+.fchip.f1{color:#8a3f12;background:#ffe6c8}.fchip.f1 .ini{background:#e77d36}.fchip.f2{color:#075d3c;background:#d3f5e3}.fchip.f2 .ini{background:#15975c}
+.fchip button{color:inherit;opacity:.7}
+@media(max-width:820px){.cctl{grid-template-columns:1fr}.cmpmin{justify-content:space-between}}
+/* What I understood */
+.pv ul{border-color:var(--line);border-radius:10px}
+.pvhead{display:flex;justify-content:space-between;align-items:center;padding:7px 9px;background:var(--chip);font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.4px;color:var(--soft);border:1px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0}
+.pvhead+ul{border-radius:0 0 10px 10px}
+.pvhead strong.ok{color:#2b8a3e}.pvhead strong.bad{color:#c92a4e}
+.pv li{color:inherit}.pv li:not(.bad) svg.i{color:#2b8a3e}
+/* empty state */
+.msg.empty{max-width:560px;margin:34px auto 50px;padding:20px;text-align:center;border:0;background:transparent}
+.eart{display:flex;justify-content:center;align-items:center;margin-bottom:20px}.eart span{width:38px;height:38px;display:grid;place-items:center;border:2px solid var(--ink);border-radius:12px 12px 4px 12px;background:var(--sun);color:#24243a;font:800 14px Nunito,sans-serif}.eart i{width:42px;border-top:2px dashed var(--soft)}
+.msg.empty h3{font-size:27px!important}.msg.empty>p{max-width:430px;margin:6px auto 20px;color:var(--soft)}
+.msg.empty ol{list-style:none;max-width:400px;margin:0 auto 22px;padding:0;text-align:left}
+.msg.empty li{display:flex;align-items:center;gap:11px;margin:11px 0}.msg.empty li>b{width:28px;height:28px;flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;background:var(--brand);font-size:12px}
+.msg.empty li strong{display:block;font-size:13.5px}.msg.empty li small{color:var(--soft);font-size:12px}
+.msg.empty .btnp{padding:11px 16px}
+/* no fit */
+.msg.explain{margin:10px 0 6px;padding:22px;border:2px solid var(--brand);border-radius:16px 16px 5px 16px;background:color-mix(in srgb,var(--brand) 4%,var(--card));box-shadow:5px 5px 0 color-mix(in srgb,var(--brand) 30%,transparent)}
+.nfhead{display:flex;align-items:center;gap:13px}.nfhead .nfic{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:13px;color:#fff;background:var(--brand)}
+.nfhead h3{font-size:21px!important;margin:1px 0 2px!important}.nfhead p{margin:0;color:var(--soft);font-size:12.5px}
+.nfcols{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:18px}
+.nfcols h5{margin:0 0 8px;font:800 12px Nunito,sans-serif;text-transform:uppercase;letter-spacing:.4px}
+.explain .nfcols>div>ul:not(.sugg){margin:0;padding-inline-start:18px}
+.explain .sugg li{border:0;border-top:1px solid var(--line2);border-radius:0;background:transparent;padding:9px 0;font-size:13px}
+.explain .sugg .smallbtn{background:color-mix(in srgb,var(--brand) 18%,var(--card));color:color-mix(in srgb,var(--brand) 70%,var(--ink));padding:6px 10px}
+@media(max-width:820px){.nfcols{grid-template-columns:1fr;gap:12px}}
+/* toast */
+.toast{border-radius:12px 12px 4px 12px}.toast .undo{background:var(--sun);color:#24243a}
 </style>
 </head>
 <body>
@@ -207,7 +307,7 @@ dialog#shareDlg::backdrop{background:rgba(20,20,30,.4)}#shareDlg h3{font-size:18
   <button class="darkbtn" id="chatGo" type="submit">Update <svg class="i" viewBox="0 0 24 24"><path d="M5 12h14M14 7l5 5-5 5"/></svg></button>
   <div class="bubble" id="bubble" hidden></div>
 </form>
-<p class="ai-off">Tip: open this app on claude.ai to fill it in by chatting or by voice.</p>
+<p class="ai-off"><svg class="i" viewBox="0 0 24 24"><path d="m12 3-1.4 3.6L7 8l3.6 1.4L12 13l1.4-3.6L17 8l-3.6-1.4L12 3Z"/></svg>AI assistant not available here. You can still add everything in Schedule setup.</p>
 
 <main class="wrap">
   <section class="panel schedule" id="schedSec">
@@ -216,10 +316,10 @@ dialog#shareDlg::backdrop{background:rgba(20,20,30,.4)}#shareDlg h3{font-size:18
       <button class="ghostbtn" id="shareBtn" type="button" aria-label="Share"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg><span>Share</span></button>
       <button class="ghostbtn" id="copyBtn" type="button"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span id="copyTxt">Copy</span></button></div></div>
     <div id="out"></div>
-    <div class="cmp" id="cmpBox"><strong style="font-size:13px">Compare with friends</strong> <span class="hint">Paste a friend's share link to see when you're all free.</span>
-      <div class="row" style="flex-wrap:nowrap;margin-top:6px"><input id="cmpIn" placeholder="Paste a share link" aria-label="Friend's share link"><button class="smallbtn" id="cmpAdd" type="button">Add</button></div>
-      <div class="err" id="cmpErr"></div><div class="chips" id="cmpChips"></div>
-      <label class="cmpmin" id="cmpMinL" hidden>Show free slots of at least<select id="cmpMin"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="120">2 hours</option></select></label></div>
+    <div class="cmp" id="cmpBox"><div class="chead"><span class="cic"><svg class="i" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/></svg></span><div><h4>Compare with friends</h4><p>Paste a friend's share link to see when you're all free.</p></div><span class="ccount" id="cmpCount">0/3</span></div>
+      <div class="cctl"><div class="linkadd"><input id="cmpIn" placeholder="Paste a friend's share link" aria-label="Friend's share link"><button id="cmpAdd" type="button">Add</button></div>
+      <label class="cmpmin" id="cmpMinL" hidden>Free slots of at least<select id="cmpMin"><option value="30">30 min</option><option value="60" selected>1 hour</option><option value="120">2 hours</option></select></label></div>
+      <div class="err" id="cmpErr"></div><div class="chips" id="cmpChips" style="margin-top:10px"></div></div>
   </section>
 
   <aside class="panel side">
@@ -265,20 +365,23 @@ dialog#shareDlg::backdrop{background:rgba(20,20,30,.4)}#shareDlg h3{font-size:18
   </aside>
 </main>
 </div>
-<dialog id="icsDlg" aria-labelledby="icsT"><form method="dialog">
+<dialog id="icsDlg" class="dlg" aria-labelledby="icsT"><form method="dialog">
+  <button class="dclose" type="submit" value="cancel" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div class="dmark"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div>
   <h3 id="icsT">Export to calendar</h3>
   <p class="hint">Weekly recurring events for <b id="icsWhich">Best match</b> (courses only). In Google Calendar, import the file from Settings, Import &amp; export.</p>
   <div class="grid2"><label>Semester start<input type="date" id="semS"></label><label>Semester end<input type="date" id="semE"></label></div>
   <p class="hint" id="icsNote" hidden>Downloads are blocked inside claude.ai. Copy the text, paste it into a text editor and save it as <b>schedule.ics</b>. Or use the public copy of the app, where the download works.</p><div class="err" id="icsErr"></div>
-  <div class="row" style="justify-content:flex-end;margin-top:16px"><button class="ghostbtn" type="submit" value="cancel">Cancel</button><button class="ghostbtn" type="button" id="icsCopy">Copy file text</button><button class="smallbtn" type="button" id="icsGo">Download .ics</button></div>
+  <div class="dacts"><button class="btng" type="submit" value="cancel">Cancel</button><button class="btng" type="button" id="icsCopy">Copy file text</button><button class="btnp" type="button" id="icsGo"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Download .ics</button></div>
 </form></dialog>
-<dialog id="shareDlg" aria-labelledby="shT"><form method="dialog">
+<dialog id="shareDlg" class="dlg" aria-labelledby="shT"><form method="dialog">
+  <button class="dclose" type="submit" value="close" aria-label="Close"><svg class="i" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  <div class="dmark vio"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg></div>
   <h3 id="shT">Share this schedule</h3>
   <p class="hint">Your friend opens the link and sees <b id="shWhich">Best match</b>. Nothing is uploaded: the schedule lives inside the link.</p>
-  <label class="fl">Your name (optional)<input id="shName" maxlength="40" placeholder="e.g. Noa"></label>
+  <label class="fl">Your name<input id="shName" maxlength="40" placeholder="e.g. Noa"></label>
   <label class="opt"><input type="checkbox" id="shFixed"> Include my fixed commitments (makes free time together accurate)</label>
-  <label class="fl">Link<input id="shLink" readonly></label><p class="hint" id="shNote" style="margin-top:6px"></p>
-  <div class="row" style="justify-content:flex-end;margin-top:12px"><button class="ghostbtn" type="submit" value="close">Close</button><button class="smallbtn" type="button" id="shCopy">Copy link</button></div>
+  <span class="fl">Your link</span><div class="rofield"><input id="shLink" readonly aria-label="Share link"><button type="button" id="shCopy"><svg class="i" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>Copy link</button></div><p class="hint" id="shNote" style="margin:8px 0 0"></p>
 </form></dialog>
 <canvas id="fx" aria-hidden="true"></canvas><div id="toastBox"></div>
 
@@ -296,7 +399,7 @@ const FONTS={friendly:{n:'Friendly',t:'Nunito',b:'"DM Sans"',w:800},rubik:{n:'Ru
 let PAL=THEMES.coral.pal;
 const IC={book:'<path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19a2 2 0 0 0 2 2h13"/>',chart:'<path d="M4 20V11M10 20V5M16 20v-6M21 20H3"/>',sigma:'<path d="M18 4H6l6 8-6 8h12"/>',code:'<path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/>',flask:'<path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 2 3h10a2 2 0 0 0 2-3l-5-9V3"/>',dumbbell:'<path d="M6 7v10M18 7v10M3 10v4M21 10v4M6 12h12"/>',heart:'<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>',run:'<circle cx="14" cy="4" r="2"/><path d="M7 21l3-6 3 2v4M5 12l4-4 4 2 3 3"/>',briefcase:'<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/>',music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',coffee:'<path d="M4 8h12v6a5 5 0 0 1-10 0zM16 9h2a3 3 0 0 1 0 6h-2"/>',star:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9z"/>',users:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M17 5a3 3 0 0 1 0 6M21 20a6 6 0 0 0-4-5.6"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/>',trophy:'<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M10 17h4"/>',zap:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>'};
 IC.check='<path d="m5 12 4 4L19 6"/>';
-const UIC={alert:'<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>'};// UI-only icons (not offered in the icon picker)
+const UIC={alert:'<path d="M12 3 2 21h20L12 3z"/><path d="M12 10v5M12 18h.01"/>',copy:'<rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/>',arrow:'<path d="M5 12h14M14 7l5 5-5 5"/>'};// UI-only icons (not offered in the icon picker)
 const icon=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${IC[k]||UIC[k]||IC.book}</svg>`;
 const KW=[[/פילאטיס|יוגה|pilates|yoga/i,'heart'],[/ריצה|רץ|run/i,'run'],[/כושר|אימון|חדר|כדור|שחייה|gym|workout|swim|sport/i,'dumbbell'],[/עבודה|משמרת|work|job|shift/i,'briefcase'],[/מוזיק|גיטרה|פסנתר|שירה|music|guitar|piano/i,'music'],[/התנדבות|חונכות|קבוצ|volunteer|mentor|tutor/i,'users'],[/רגרסיה|סטטיסט|הסתברות|נתונים|regression|statistic|probab|data/i,'chart'],[/חקר|חדו|מתמטיק|אלגברה|operations research|calculus|math|algebra/i,'sigma'],[/תכנות|מערכות מידע|מחשב|תוכנה|program|information systems|comput|software/i,'code'],[/פיזיקה|כימיה|חשמל|ייצור|תעשי|physics|chemistry|electr|production|industrial/i,'flask'],[/אנגלית|שפה|english|language/i,'globe']];
 const guessIcon=n=>(KW.find(([r])=>r.test(n))||[0,null])[1];
@@ -366,7 +469,7 @@ function parseFixed(txt){const items=[],errs=[],lines=[];
   return {items,errs,lines}}
 const slotTxt=s=>`${DAYS[s.d]} ${fmt(s.s)}-${fmt(s.e)}`;
 function previewHTML(lines,kind){if(!lines.length)return '';
-  return `<div class="pv"><span class="lbl">What I understood</span><ul>${lines.map(L=>{const ln=`<span class="ln">${L.n+1}</span>`;
+  const okN=lines.filter(L=>!L.bad&&!L.warn.length).length;return `<div class="pv"><div class="pvhead"><span>What I understood</span><strong class="${okN===lines.length?'ok':'bad'}">${okN} of ${lines.length} lines</strong></div><ul>${lines.map(L=>{const ln=`<span class="ln">${L.n+1}</span>`;
     if(L.bad)return `<li class="bad">${ln}${icon('alert')}<span><bdi>${esc(L.raw)}</bdi><br><small>${esc(L.bad)}</small></span></li>`;
     if(L.course)return `<li>${ln}<b><bdi>${esc(L.course)}</bdi></b></li>`;
     const gs=kind==='c'?L.part.groups:[{slots:L.sl,lect:''}],label=kind==='c'?L.part.type:L.name;
@@ -424,8 +527,8 @@ function explain(C,F,P,comps,dead){
   [...new Set(F.items.map(f=>f.name))].forEach(n=>{if(tryP({},{...F,items:F.items.filter(f=>f.name!==n)}))sug.push({t:`If you can move <b><bdi>${esc(n)}</bdi></b> (${F.items.filter(f=>f.name===n).map(slotTxt).join(', ')}), it fits`})});
   C.courses.forEach(c=>{if(sug.length<3&&tryP({},F,{...C,courses:C.courses.filter(x=>x!==c)}))sug.push({t:`Take <b><bdi>${esc(c.name)}</bdi></b> another semester, and the rest fits`})});
   const sh=sug.slice(0,3);
-  return `<div class="msg explain"><h3>No schedule fits yet</h3><span class="lbl">Why</span><ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul>
-    <span class="lbl">What you can change</span>${sh.length?`<ul class="sugg">${sh.map(s=>`<li><span>${s.t}</span>${s.a?`<button type="button" class="smallbtn" data-apply="${esc(JSON.stringify(s.a))}">Apply</button>`:''}</li>`).join('')}</ul>`:'<p class="hint">No single change makes it fit. Try adding more groups, or removing a course.</p>'}</div>`}
+  return `<div class="msg explain"><div class="nfhead"><span class="nfic">${icon('alert')}</span><div><div class="eyebrow">Let's untangle this</div><h3>No schedule fits yet</h3><p>Some of your requirements pull your week in opposite directions.</p></div></div><div class="nfcols"><div><h5>Why</h5><ul>${why.map(w=>`<li>${w}</li>`).join('')}</ul></div>
+    <div><h5>What you can change</h5>${sh.length?`<ul class="sugg">${sh.map(s=>`<li><span>${s.t}</span>${s.a?`<button type="button" class="smallbtn" data-apply="${esc(JSON.stringify(s.a))}">Apply</button>`:''}</li>`).join('')}</ul>`:'<p class="hint">No single change makes it fit. Try adding more groups, or removing a course.</p>'}</div></div></div>`}
 let inputErrs={n:0,c:0,f:0};
 function solve(){
   const C=parseCourses($('courses').value),F=parseFixed($('fixed').value),P=prefs();
@@ -433,7 +536,7 @@ function solve(){
   $('cErr').innerHTML=previewHTML(C.lines,'c');$('fErr').innerHTML=previewHTML(F.lines,'f');
   results=[];sel=0;stats={found:0,capped:false};
   const comps=buildComps(C,F,P);
-  if(!comps.length){prevBest=null;return render({html:`<div class="msg empty"><h3>Let's build your week</h3><ol><li>Add each course in <b>Courses</b>: the name on one line, then one line per part, like <code>Lecture: Sun 10-12 | Mon 4pm-6pm</code></li><li>Add work or hobbies in <b>Fixed commitments</b>.</li><li>Pick what matters in <b>Preferences</b>.</li></ol><p class="hint ai-only">Or just describe your week in the bar above.</p><button type="button" class="smallbtn" data-fix="0">Add my first course</button></div>`})}
+  if(!comps.length){prevBest=null;return render({html:`<div class="msg empty"><div class="eart"><span>1</span><i></i><span>2</span><i></i><span>3</span></div><div class="eyebrow">A fresh start</div><h3>Let's build your week</h3><p>Add your courses, lock in your commitments, then pick the schedule that feels best.</p><ol><li><b>1</b><span><strong>Add courses</strong><small>Name on one line, then parts like <code>Lecture: Sun 10-12 | Mon 4pm-6pm</code></small></span></li><li><b>2</b><span><strong>Add fixed commitments</strong><small>Work, workouts, hobbies</small></span></li><li><b>3</b><span><strong>Pick your favorite</strong><small>Compare up to 5 clash-free options</small></span></li></ol><p class="hint ai-only" style="margin-top:-8px">Or just describe your week in the bar above.</p><button type="button" class="btnp" data-fix="0">${icon('book')} Add my first course</button></div>`})}
   const dead=comps.filter(c=>!c.opts.length);
   if(!dead.length){const r=search(comps,P,400000,false);stats={found:r.found,capped:r.capped};
     if(r.top.length){results=r.top;celebrate();return render()}
@@ -461,7 +564,7 @@ function celebrate(){if(!results.length){prevBest=null;return}const now=new Set(
   prevBest=now}
 // Notes above the results: example-data intro, and a red warning when input lines were ignored.
 function banners(){let h='';
-  if(S.isSample)h+=`<div class="note intro">${icon('star')}<span><b>This is an example.</b> Look around, then make it yours.</span><button type="button" class="smallbtn" data-start>Start my own schedule</button></div>`;
+  if(S.isSample)h+=`<div class="note intro ex"><span class="stamp">EXAMPLE</span><span><b>This is a sample week, not your schedule yet</b><small>Look around, then make it yours in two minutes.</small></span><button type="button" class="smallbtn" data-start>Start my own schedule ${icon('arrow')}</button></div>`;
   if(inputErrs.n)h+=`<div class="note warn" role="alert">${icon('alert')}<span><b>${inputErrs.n} line${inputErrs.n>1?'s':''} ignored or only partly read.</b> This schedule may be missing classes.</span><button type="button" class="smallbtn" data-fix="${inputErrs.c?0:1}">Show me</button></div>`;
   return h}
 const syncNote=()=>{$('sampleNote').innerHTML=S.isSample?'This is example data.<button type="button" data-act="start">Start my own schedule</button>':'Your schedule is saved in this browser.<button type="button" data-act="clear">Start over</button><button type="button" data-act="example">Load example</button>'};
@@ -473,7 +576,7 @@ function weekGrid(items,fr=[],fb=[]){
   for(let h=H0;h<H1;h++)times+=`<span style="top:${(h-H0)*ph+(h===H0?9:0)}px">${h}:00</span>`;
   let n=0;const blk=x=>{const s=x.s,st=x.c?{c:x.c,i:guessIcon(x.name)||'book'}:style(x.name,idxOf(x.name));return `<div class="b${x.fx?' fx':''}" style="top:${y(s.s)+2}px;height:${y(s.e)-y(s.s)-4}px;--c:${st.c};animation-delay:${(n++)*35}ms"><span class="t">${icon(st.i)}</span><strong>${esc(x.name)}</strong>${x.sub?`<small class="ty">${esc(x.sub)}</small>`:''}<small>${fmt(s.s)}-${fmt(s.e)}</small></div>`};
   const frb=x=>`<div class="frb" style="top:${y(x.s.s)}px;height:${y(x.s.e)-y(x.s.s)}px" title="${esc(x.label)}"><span style="top:${2+x.fi*12}px">${esc(x.who)}</span></div>`;
-  const fbb=x=>`<div class="freeb" style="top:${y(x.s)+2}px;height:${y(x.e)-y(x.s)-4}px"><span>Free together<br>${fmt(x.s)}-${fmt(x.e)}</span></div>`;
+  const fbb=x=>`<div class="freeb" style="top:${y(x.s)+2}px;height:${y(x.e)-y(x.s)-4}px"><span><b>Free together</b>${fmt(x.s)}-${fmt(x.e)}</span></div>`;
   const cols=DAYS.map((_,d)=>`<div class="col" style="height:${height}px">${lines}${fb.filter(x=>x.d===d).map(fbb).join('')}${fr.filter(x=>x.s.d===d).map(frb).join('')}${items.filter(x=>x.s.d===d).map(blk).join('')}</div>`).join('');
   return `<div class="weekwrap"><div class="week"><div class="corner"></div>${DAYS.map(d=>`<div class="dh">${d}</div>`).join('')}<div class="times" style="height:${height}px">${times}</div>${cols}</div></div>`}
 function render(msg){
@@ -496,7 +599,7 @@ function render(msg){
   const board=`<div class="board"><div class="ring${inputErrs.n?' bad':''}"><svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="36"/><circle class="fg" cx="43" cy="43" r="36" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-scv/100)}"/></svg><b>${scv}<small>/100</small></b></div>
    <div class="bmeta"><div class="eyebrow">Your match</div><h3>${inputErrs.n?'Check your input first':scv>=90?'Perfect schedule!':scv>=70?'Great schedule':scv>=50?'Good schedule':'Room to improve'}</h3><p>Checked ${stats.found.toLocaleString('en-US')} possible combination${stats.found===1?'':'s'}${stats.capped?' (search stopped early)':''} · ${ern.size} of ${shown.length} badges</p>
    </div><div class="badges">${shown.map(b=>`<span class="pill${ern.has(b.k)?' on':''}">${icon(ern.has(b.k)?'check':b.ic)}${b.n}</span>`).join('')}</div></div>`;
-  $('out').innerHTML=banners()+board+weekGrid(items,cmp.fr,cmp.fb)+cmp.html+`
+  $('out').innerHTML=banners()+board+weekGrid(items,cmp.fr,cmp.fb)+(cmp.fr.length?`<div class="glegend"><span><i class="lg-fr"></i>Friend busy</span><span><i class="lg-free"></i>Free together</span></div>`:'')+cmp.html+`
   <div class="why">${why.map(w=>`<span class="pill">${w}</span>`).join('')}</div>
   <ul class="legend">${r.pick.slice().sort((a,b)=>a.ci-b.ci).map(p=>{const f=!seen.has(p.ci);seen.add(p.ci);return `<li><i style="background:${style(p.course,idxOf(p.course)).c}"></i><span>${f?`<b>${esc(p.course)}</b>, `:''}${esc(p.type)}: group ${p.gi+1} of ${p.total}${p.lect?`, ${esc(p.lect)}`:''} (${p.slots.map(s=>`${DAYN[s.d]} ${fmt(s.s)}-${fmt(s.e)}`).join(', ')})</span></li>`}).join('')}</ul>`;
 }
@@ -570,7 +673,7 @@ const icsBuild=()=>{const r=results[sel],ds=v=>{const [y,m,d]=(v||'').split('-')
   if(!s||!e){$('icsErr').textContent='Pick a start and an end date.';return null}
   if(e<s){$('icsErr').textContent='The end date is before the start date.';return null}
   save();const x=icsText(r,s,e);if(!x.count){$('icsErr').textContent='No classes fall between these dates.';return null}return x};
-$('icsBtn').addEventListener('click',()=>{if(!results[sel]){toast('Build a schedule first');return}$('icsWhich').textContent=sel?`Option ${sel+1}`:'Best match';$('icsErr').textContent='';const inC=/claude/i.test(location.hostname);$('icsGo').hidden=inC;$('icsCopy').className=inC?'smallbtn':'ghostbtn';$('icsNote').hidden=!inC;$('icsDlg').showModal()});
+$('icsBtn').addEventListener('click',()=>{if(!results[sel]){toast('Build a schedule first');return}$('icsWhich').textContent=sel?`Option ${sel+1}`:'Best match';$('icsErr').textContent='';const inC=/claude/i.test(location.hostname);$('icsGo').hidden=inC;$('icsCopy').className=inC?'btnp':'btng';$('icsNote').hidden=!inC;$('icsDlg').showModal()});
 $('icsGo').addEventListener('click',()=>{const x=icsBuild();if(!x)return;
   try{const url=URL.createObjectURL(new Blob([x.text],{type:'text/calendar;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=`schedule-option-${sel+1}.ics`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);
     $('icsDlg').close();toast(icon('check')+` Calendar file ready: ${x.count} weekly events`)}catch(e){$('icsErr').textContent='Download was blocked here. Use "Copy file text" and save it as a .ics file.'}});
@@ -616,16 +719,15 @@ function compareData(r,F,P){if(!friends.length)return {fr:[],fb:[],html:''};
   const who=friends.map(fname).join(', '),hrs=m=>+(m/60).toFixed(1)+'h',list=fb.slice().sort((a,b)=>(b.e-b.s)-(a.e-a.s)||a.d-b.d||a.s-b.s);
   lastFree=`Free together (me, ${who}): `+(list.length?list.map(x=>`${DAYN[x.d]} ${fmt(x.s)}-${fmt(x.e)} (${hrs(x.e-x.s)})`).join(', '):'no common slot');
   const miss=friends.filter(f=>!f.hasF).map(fname);
-  const html=`<div class="freelist"><div class="row" style="justify-content:space-between"><b>Free together · you + <bdi>${esc(who)}</bdi></b>${list.length?'<button type="button" class="ghostbtn" data-fcopy>Copy</button>':''}</div>
-    <p class="hint" style="margin:4px 0 8px">Between ${fmt(P.minS)} and ${fmt(P.maxE)}, Sunday to Friday, at least ${min<60?min+' min':min/60+(min>60?' hours':' hour')}.</p>
-    ${list.length?`<div class="chips">${list.map(x=>`<span class="pill">${DAYS[x.d]} ${fmt(x.s)}-${fmt(x.e)} · ${hrs(x.e-x.s)}</span>`).join('')}</div>`:`<p class="hint" style="margin:0">No common free slot that long. Try a shorter minimum.</p>`}
-    ${miss.length?`<p class="hint" style="margin:8px 0 0"><bdi>${esc(miss.join(', '))}</bdi> didn't share fixed commitments. Double-check these times with them.</p>`:''}</div>`;
+  const html=`<div class="freelist"><div class="ftitle"><span class="fic">${icon('check')}</span><div><h4>${list.length?`You're all free at ${list.length} time${list.length>1?'s':''}`:'No common free time yet'}</h4><p class="hint">You + <bdi>${esc(who)}</bdi> · ${fmt(P.minS)}-${fmt(P.maxE)}, Sun to Fri, at least ${min<60?min+' min':min/60+(min>60?' hours':' hour')}.</p></div></div>${list.length?'<button type="button" class="btng" data-fcopy>'+icon('copy')+' Copy times</button>':''}
+    ${list.length?`<div class="chips">${list.map(x=>`<span class="pill">${DAYS[x.d]} ${fmt(x.s)}-${fmt(x.e)} · ${hrs(x.e-x.s)}</span>`).join('')}</div>`:`<p class="hint" style="flex-basis:100%;margin:0">Try a shorter minimum.</p>`}
+    ${miss.length?`<p class="hint" style="flex-basis:100%;margin:0"><bdi>${esc(miss.join(', '))}</bdi> didn't share fixed commitments. Double-check these times with them.</p>`:''}</div>`;
   return {fr,fb,html}}
 function renderView(){const v=viewing,pal=PAL,names=[...new Set(v.picks.map(p=>p.course))],col=n=>pal[names.indexOf(n)%pal.length];$('tabs').innerHTML='';
   const items=[...v.fixed.map(s=>({s,name:s.name,fx:1,c:'#adb5bd'})),...v.picks.flatMap(p=>p.slots.map(s=>({s,name:p.course,sub:p.type+(p.lect?' · '+p.lect:''),c:col(p.course)})))];
-  $('out').innerHTML=`<div class="note intro">${icon('users')}<span><b>Viewing <bdi>${esc(v.name||'a friend')}</bdi>'s schedule.</b> Opened from a share link. Your own schedule is safe.</span><button type="button" class="smallbtn" data-vcmp>Compare with mine</button><button type="button" class="ghostbtn" data-vback>Back to my schedule</button></div>`+weekGrid(items)+
+  $('out').innerHTML=`<div class="note fview"><span class="av">${esc([...(v.name||'F')][0].toUpperCase())}</span><span><b>Viewing <bdi>${esc(v.name||'a friend')}</bdi>'s schedule</b><small>Opened from a share link. Your own schedule is safe.</small></span><button type="button" class="smallbtn" data-vcmp>${icon('users')} Compare with mine</button><button type="button" class="ghostbtn" data-vback>Back to my schedule</button></div>`+weekGrid(items)+
    `<ul class="legend">${v.picks.map(p=>`<li><i style="background:${col(p.course)}"></i><span><b><bdi>${esc(p.course)}</bdi></b>, <bdi>${esc(p.type)}</bdi>${p.lect?`, <bdi>${esc(p.lect)}</bdi>`:''} (${p.slots.map(s=>`${DAYN[s.d]} ${fmt(s.s)}-${fmt(s.e)}`).join(', ')})</span></li>`).join('')}</ul>`}
-function renderChips(){$('cmpChips').innerHTML=friends.map((f,i)=>`<span class="fchip">${icon('users')}<bdi>${esc(fname(f,i))}</bdi><button type="button" data-rm="${i}" aria-label="Remove ${esc(fname(f,i))}">×</button></span>`).join('');$('cmpMinL').hidden=!friends.length}
+function renderChips(){$('cmpCount').textContent=`${friends.length}/3`;$('cmpChips').innerHTML=friends.map((f,i)=>`<span class="fchip f${i}"><span class="ini">${esc([...fname(f,i)][0].toUpperCase())}</span><bdi>${esc(fname(f,i))}</bdi><button type="button" data-rm="${i}" aria-label="Remove ${esc(fname(f,i))}">×</button></span>`).join('');$('cmpMinL').hidden=!friends.length}
 function addFriend(f){$('cmpErr').textContent='';if(friends.some(x=>sameF(x,f))){$('cmpErr').textContent='This friend is already added.';return false}
   const k=friends.findIndex(x=>samePerson(x,f));if(k>=0){friends[k]=f;saveFriends();renderChips();return true}// same person re-shared (e.g. now with commitments): update
   if(friends.length>=3){$('cmpErr').textContent='You can compare with up to 3 friends. Remove one first.';return false}
