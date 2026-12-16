@@ -57,6 +57,9 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
 - Penalty-based: lower is better. Inputs: gap minutes, number of campus days,
   sessions on wanted-free days, missed or avoided lecturers, hours after 14:00
   (morning pref) or before 10:00 (late pref). Weights grow when a preference is checked.
+- `noBreak`: days with 2+ classes, 5h+ from the first start to the last end, and no gap of 30 minutes
+  or more. Each such day adds 3 to the penalty and shows a "long day with no 30-minute break" pill.
+  Only classes count (fixed commitments do not), like `gaps`.
 - `scoreOf()` maps penalty to a 5..100 "match" score for the ring.
 - `BADGES` are pass/fail checks (Zero gaps, Long weekend, etc.). A newly earned badge
   triggers a toast and confetti (`celebrate()`).
@@ -109,5 +112,7 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
 ## Tests (dev tooling, not part of the app)
 - `node tests/parser.test.js`: 21 English, Hebrew and messy-format parser cases. Needs Playwright.
   Run it after any parser change. Current result: 21/21.
+- Lecture and tutorial registered together go in ONE component line, a name after each session:
+  `Lecture+Tutorial: Mon 10-13 (Cohen), Mon 14-15 (Dana)`. The step 1 hint and `FORMAT` teach this.
 - A group can have several names in brackets (lecturer and tutor). `lect` keeps all of them,
   joined with `, ` (case 21). Lecturer preferences match by `includes`, so each name still counts.
