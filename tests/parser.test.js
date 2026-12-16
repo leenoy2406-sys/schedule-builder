@@ -48,6 +48,8 @@ const CASES=[
    ' errs=2'),
  F('20 Fixed commitments, messy names','Work - Mon 9-17\nGym Tue 7pm-9pm\nPilates: Sun 19-21, Wed 19-21\nשחייה: ה 7-8\nShift: Thu 9-5',
    'Work@Mon 9:00-17:00; Gym@Tue 19:00-21:00; Pilates@Sun 19:00-21:00; Pilates@Wed 19:00-21:00; שחייה@Thu 7:00-8:00; Shift@Thu 9:00-17:00 errs=0'),
+ C('21 Lecture and tutorial pinned in one group, a name for each','חקר ביצועים 2\nהרצאה+תרגול: ב 10-13 (מזרחי), ב 14-15 (דנה) | ה 9-12 (אברהם), ה 13-14 (יוסי)',
+   'חקר ביצועים 2 {הרצאה+תרגול: Mon 10:00-13:00, Mon 14:00-15:00 (מזרחי, דנה) | Thu 9:00-12:00, Thu 13:00-14:00 (אברהם, יוסי)} errs=0'),
 ];
 (async()=>{const file=process.argv[2]||path.join(__dirname,'..','index.html');
   const src=fs.readFileSync(file,'utf8'),k=src.lastIndexOf('}\n</script>');if(k<0)throw new Error('script block not found');
