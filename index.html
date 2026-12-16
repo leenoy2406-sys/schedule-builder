@@ -488,7 +488,7 @@ function parseCourses(txt){
     l.slice(k+1).split('|').forEach((g,gi)=>{if(!g.trim())return;const body=g.replace(/\([^)]*\)/g,''),sl=slots(body);
       if(!sl.length){L.warn.push(`group ${gi+1} has no time I can read`);return}
       const dc=dayCount(body);if(dc>sl.length)L.warn.push(`group ${gi+1}: `+daysWarn(dc,sl.length));
-      groups.push({lect:((g.match(/\(([^)]*)\)/)||[])[1]||'').trim(),slots:sl})});
+      groups.push({lect:[...g.matchAll(/\(([^)]*)\)/g)].map(m=>m[1].trim()).filter(Boolean).join(', '),slots:sl})});
     if(!groups.length){L.warn=[];return bad('couldn\'t find times. Try "Mon 10-12" or "Mon 4pm-6pm"')}
     L.warn.forEach(w=>errs.push(`Line ${n+1}: ${w}`));L.part={type,groups};cur.comps.push({type,groups})});
   courses.forEach(c=>{if(!c.comps.length){c.L.bad='no parts below this course, e.g. "Lecture: Sun 10-12"';errs.push(`Line ${c.L.n+1}: ${c.L.bad}`)}});
