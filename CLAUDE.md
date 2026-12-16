@@ -107,5 +107,7 @@ An AI assistant (text and voice) can fill in the inputs from a free-text message
   buttons carry `aria-expanded`; `#toastBox` is a polite live region; scroll areas have `tabindex="0"`.
 
 ## Tests (dev tooling, not part of the app)
-- `node tests/parser.test.js`: 20 English, Hebrew and messy-format parser cases. Needs Playwright.
-  Run it after any parser change. Current result: 20/20.
+- `node tests/parser.test.js`: 21 English, Hebrew and messy-format parser cases. Needs Playwright.
+  Run it after any parser change. Current result: 21/21.
+- A group can have several names in brackets (lecturer and tutor). `lect` keeps all of them,
+  joined with `, ` (case 21). Lecturer preferences match by `includes`, so each name still counts.
