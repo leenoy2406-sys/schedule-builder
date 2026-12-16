@@ -354,7 +354,7 @@ dialog.dlg[open]{animation:pop .2s both}
     <div id="steps">
     <section class="step open" data-s="0"><button class="trig" type="button" aria-expanded="true"><span class="num">1</span><span class="sico"><svg class="i" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5v13Z"/><path d="M8 7h8"/></svg></span><span><strong>Courses</strong><small id="sub0">Your course groups</small></span><svg class="i" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></button>
       <div class="body">
-        <p class="hint">Course name on one line, then one line per part. Separate groups with <b>|</b>, sessions with a comma, lecturer in brackets. Days: Sun to Fri (Hebrew works too). Times like 10-12, 10:30-12 or 4pm-6pm.</p>
+        <p class="hint">Course name on one line, then one line per part. Separate groups with <b>|</b>, sessions with a comma, lecturer in brackets. Lecture and tutorial registered together? Put them in one group, a name after each: <i>Lecture+Tutorial: Mon 10-13 (Cohen), Mon 14-15 (Dana) | Thu 9-12 (Levi), Thu 13-14 (Yossi)</i>. Days: Sun to Fri (Hebrew works too). Times like 10-12, 10:30-12 or 4pm-6pm.</p>
         <textarea id="courses" spellcheck="false" aria-label="Courses"></textarea>
         <button class="import" id="pasteBtn" type="button" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Import text or screenshot</button>
         <div id="pasteBox" hidden style="margin-top:10px">
@@ -517,14 +517,17 @@ const prefs=()=>({pref:(document.querySelector('[name=pref]:checked')||{}).value
 
 function score(chosen,P){
   const cls=chosen.flatMap(c=>c.slots),by={};cls.forEach(s=>(by[s.d]??=[]).push(s));
-  let gaps=0,after=0,before=0,blocked=0,liked=0,missed=0,avoided=0;
-  for(const d in by){const a=by[d].sort((x,y)=>x.s-y.s);for(let i=1;i<a.length;i++)gaps+=Math.max(0,a[i].s-a[i-1].e)}
+  let gaps=0,after=0,before=0,blocked=0,liked=0,missed=0,avoided=0,noBreak=0;
+  for(const d in by){const a=by[d].sort((x,y)=>x.s-y.s);let maxGap=0;
+    for(let i=1;i<a.length;i++){const g=Math.max(0,a[i].s-a[i-1].e);gaps+=g;maxGap=Math.max(maxGap,g)}
+    // long day (5h+ from first class to last) with no 30-minute break
+    if(a.length>1&&a[a.length-1].e-a[0].s>=300&&maxGap<30)noBreak++}
   cls.forEach(s=>{after+=Math.max(0,s.e-Math.max(s.s,840));before+=Math.max(0,Math.min(s.e,600)-s.s);if(free.has(s.d))blocked++});
   chosen.forEach(c=>{if(hit(c.lect,P.like))liked++;else if(c.likeAvail)missed++;if(hit(c.lect,P.avoid))avoided++});
   const days=Object.keys(by).length;
-  let pen=gaps/60*(P.noGaps?2:.7)+days*(P.fewDays?3:.8)+blocked*8+missed*5+avoided*7;
+  let pen=gaps/60*(P.noGaps?2:.7)+days*(P.fewDays?3:.8)+blocked*8+missed*5+avoided*7+noBreak*3;
   if(P.pref==='morning')pen+=after/60*1.5;if(P.pref==='late')pen+=before/60*1.5;
-  return {pen,gaps,days,after,before,blocked,liked,missed,avoided};
+  return {pen,gaps,days,after,before,blocked,liked,missed,avoided,noBreak};
 }
 // Hard rules per group: start/finish window, fixed commitments, free days (unless "nice to have"). `why` lists what blocks a group.
 function groupWhy(g,F,P){const w=[];g.slots.forEach(s=>{const t=`${DAYN[s.d]} ${fmt(s.s)}-${fmt(s.e)}`;
@@ -643,6 +646,7 @@ function render(msg){
   if(free.size)why.push(sc.blocked?(sc.blocked===1?'1 session on a day you wanted free':`${sc.blocked} sessions on a day you wanted free`):'Free days kept');
   if(P.like.length)why.push(sc.liked?(sc.liked===1?'1 group with a lecturer you picked':`${sc.liked} groups with lecturers you picked`):'None of your preferred lecturers fit');
   if(sc.avoided)why.push(sc.avoided===1?"1 group with a lecturer you'd rather avoid":`${sc.avoided} groups with a lecturer you'd rather avoid`);
+  if(sc.noBreak>0)why.push(sc.noBreak===1?'1 long day with no 30-minute break':`${sc.noBreak} long days with no 30-minute break`);
   const seen=new Set();
   const scv=scoreOf(r),ern=new Set(earned(r)),P2=prefs(),shown=BADGES.filter(b=>!b.show||b.show(P2)),C=2*Math.PI*36;
   const board=`<div class="board"><div class="ring${inputErrs.n?' bad':''}"><svg viewBox="0 0 86 86"><circle class="bgc" cx="43" cy="43" r="36"/><circle class="fg" cx="43" cy="43" r="36" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-scv/100)}"/></svg><b>${scv}<small>/100</small></b></div>
@@ -804,7 +808,7 @@ addEventListener('hashchange',openHash);
 renderChips();
 solve();renderStyles();renderLooks();openHash();
 
-const FORMAT=`COURSES format (always write it in English, translating Hebrew course names, component types and lecturer names to English): a line with the course name, then one line per component like "Lecture: Sun 10-12, Tue 10-12 (Cohen) | Mon 16-18 (Levi)". Groups separated by " | ", sessions in a group separated by ", ", optional lecturer name in parentheses at the end of a group. Each session: a day (Sun, Mon, Tue, Wed, Thu, Fri; Hebrew א=Sun ב=Mon ג=Tue ד=Wed ה=Thu ו=Fri), space, start-end in 24h (H or H:MM). Blank line between courses.
+const FORMAT=`COURSES format (always write it in English, translating Hebrew course names, component types and lecturer names to English): a line with the course name, then one line per component like "Lecture: Sun 10-12, Tue 10-12 (Cohen) | Mon 16-18 (Levi)". Groups separated by " | ", sessions in a group separated by ", ", optional lecturer name in parentheses at the end of a group, or after each session when sessions have different people. If the lecture and tutorial are registered together as one unit, put them in ONE component line (e.g. "Lecture+Tutorial: Mon 10-13 (Cohen), Mon 14-15 (Dana)") so they stay paired. Each session: a day (Sun, Mon, Tue, Wed, Thu, Fri; Hebrew א=Sun ב=Mon ג=Tue ד=Wed ה=Thu ו=Fri), space, start-end in 24h (H or H:MM). Blank line between courses.
 FIXED format (English): one line per commitment "Name: Day H-H, Day H-H".`;
 const jsonOf=t=>{const m=String(t||'').match(/\{[\s\S]*\}/);return m?JSON.parse(m[0]):null};
 const cleanTxt=t=>String(t||'').replace(/```[a-z]*\n?|```/g,'').trim();
