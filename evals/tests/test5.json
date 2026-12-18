@@ -1,0 +1,518 @@
+{
+  "id": 5,
+  "name": "Large and messy",
+  "prompt": "I'm a student building my weekly schedule. For each course I need to pick exactly one lecture group and one tutorial group. Some groups meet twice a week. In that case the group's two sessions are separated by a comma, and I must attend both.\n\nMy constraints:\n- I work on Monday, so no classes on Monday.\n- No classes starting before 9:00.\n- On Thursday I must leave campus by 14:00, so every Thursday class must end by 14:00.\n- No two classes can overlap. Back-to-back classes are fine (for example, one ends at 11:00 and the next starts at 11:00).\n\nMy goal:\n1. First, be on campus on as few days as possible.\n2. Among those options, have as little waiting time between classes as possible.\n\nCourses (day, start-end):\n\nStatistics\n- Lecture: Thu 14:30-16:30 | Mon 12:00-14:00 | Thu 9:00-11:00 | Thu 8:00-10:00 | Tue 12:30-14:30\n- Tutorial: Sun 14:00-15:30 | Tue 9:30-11:00 | Sun 17:00-18:30 | Tue 11:30-13:00 | Wed 10:30-12:00\n\nSimulation\n- Lecture: Tue 11:30-13:30 | Sun 11:00-14:00 | Sun 13:30-16:30 | Sun 10:00-12:00 | Mon 8:30-11:30\n- Tutorial: Sun 15:30-17:00 | Wed 9:30-11:00 | Sun 10:30-12:00 | Sun 8:30-10:00 | Sun 14:00-15:30\n\nDatabases\n- Lecture: Wed 10:30-12:30 | Sun 8:00-11:00 | Sun 15:30-18:30 | Sun 13:30-16:30\n- Tutorial: Thu 17:00-18:30 | Sun 10:00-11:30 | Mon 14:00-15:30 | Mon 11:30-13:00 | Tue 9:00-10:30 | Sun 14:30-16:00\n\nHuman Factors\n- Lecture: Thu 8:00-10:00 | Mon 14:30-17:30 | Tue 16:30-18:30 | Wed 13:30-15:00, Mon 13:30-15:00 | Thu 11:00-13:00\n- Tutorial: Tue 11:00-12:30 | Sun 16:00-17:30 | Wed 10:00-11:30 | Tue 15:00-16:30 | Mon 14:30-16:00 | Mon 16:00-17:30\n\nRegression\n- Lecture: Wed 12:30-14:30 | Tue 9:30-11:30 | Sun 11:00-13:00 | Wed 17:00-20:00 | Wed 10:00-11:30, Sun 10:00-11:30\n- Tutorial: Tue 10:00-11:30 | Mon 14:00-15:30 | Tue 16:30-18:00 | Sun 10:00-11:30 | Thu 9:30-11:00 | Tue 14:30-16:00\n\nOperations Research\n- Lecture: Wed 8:00-9:30, Sun 8:00-9:30 | Tue 14:30-16:30 | Thu 11:30-13:00, Wed 11:30-13:00 | Wed 14:30-16:30 | Sun 17:00-20:00\n- Tutorial: Sun 8:00-9:30 | Sun 13:00-14:30 | Wed 17:00-18:30 | Thu 14:00-15:30\n\nPlease give me the single best schedule according to my goal, and tell me how many days I'll be on campus and how much total waiting time there is between classes.",
+  "goal": "min_days_then_waiting",
+  "constraints": {
+    "days_off": [
+      "Mon"
+    ],
+    "earliest_start": "09:00",
+    "day_latest_end": {
+      "Thu": "14:00"
+    }
+  },
+  "courses": [
+    {
+      "name": "Statistics",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Thu",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "09:00",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "08:00",
+              "end": "10:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "12:30",
+              "end": "14:30"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Sun",
+              "start": "14:00",
+              "end": "15:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "09:30",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "17:00",
+              "end": "18:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "11:30",
+              "end": "13:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "10:30",
+              "end": "12:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Simulation",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Tue",
+              "start": "11:30",
+              "end": "13:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "11:00",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "13:30",
+              "end": "16:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "08:30",
+              "end": "11:30"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Sun",
+              "start": "15:30",
+              "end": "17:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "09:30",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "10:30",
+              "end": "12:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "08:30",
+              "end": "10:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "14:00",
+              "end": "15:30"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Databases",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Wed",
+              "start": "10:30",
+              "end": "12:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "08:00",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "15:30",
+              "end": "18:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "13:30",
+              "end": "16:30"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Thu",
+              "start": "17:00",
+              "end": "18:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "14:00",
+              "end": "15:30"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "11:30",
+              "end": "13:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "09:00",
+              "end": "10:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Human Factors",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Thu",
+              "start": "08:00",
+              "end": "10:00"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "14:30",
+              "end": "17:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "16:30",
+              "end": "18:30"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "13:30",
+              "end": "15:00"
+            },
+            {
+              "day": "Mon",
+              "start": "13:30",
+              "end": "15:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "11:00",
+              "end": "13:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Tue",
+              "start": "11:00",
+              "end": "12:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "16:00",
+              "end": "17:30"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "15:00",
+              "end": "16:30"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "16:00",
+              "end": "17:30"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Regression",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Wed",
+              "start": "12:30",
+              "end": "14:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "09:30",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "11:00",
+              "end": "13:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "17:00",
+              "end": "20:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "10:00",
+              "end": "11:30"
+            },
+            {
+              "day": "Sun",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Tue",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Mon",
+              "start": "14:00",
+              "end": "15:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "16:30",
+              "end": "18:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "09:30",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Operations Research",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Wed",
+              "start": "08:00",
+              "end": "09:30"
+            },
+            {
+              "day": "Sun",
+              "start": "08:00",
+              "end": "09:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "11:30",
+              "end": "13:00"
+            },
+            {
+              "day": "Wed",
+              "start": "11:30",
+              "end": "13:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "14:30",
+              "end": "16:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "17:00",
+              "end": "20:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Sun",
+              "start": "08:00",
+              "end": "09:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "13:00",
+              "end": "14:30"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "17:00",
+              "end": "18:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "14:00",
+              "end": "15:30"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

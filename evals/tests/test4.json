@@ -1,0 +1,297 @@
+{
+  "id": 4,
+  "name": "Optimization",
+  "prompt": "I'm a student building my weekly schedule. For each course I need to pick exactly one lecture group and one tutorial group.\n\nMy constraints:\n- I work on Monday, so no classes on Monday.\n- No classes starting before 9:00.\n- On Thursday I must leave campus by 13:00, so every Thursday class must end by 13:00.\n- No two classes can overlap. Back-to-back classes are fine (for example, one ends at 11:00 and the next starts at 11:00).\n\nMy goal:\n1. First, be on campus on as few days as possible.\n2. Among those options, have as little waiting time between classes as possible.\n\nCourses (day, start-end):\n\nStatistics\n- Lecture: Sun 9:00-11:00 | Tue 14:00-16:00\n- Tutorial: Sun 11:00-12:30 | Wed 10:00-11:30 | Thu 11:30-13:00\n\nSimulation\n- Lecture: Tue 9:00-11:00 | Wed 12:30-14:30\n- Tutorial: Tue 11:00-12:30 | Thu 9:00-10:30 | Sun 14:30-16:00\n\nDatabases\n- Lecture: Sun 12:30-14:00 | Wed 8:30-10:30 | Thu 12:00-13:30\n- Tutorial: Tue 12:30-14:00 | Sun 15:30-17:00\n\nHuman Factors\n- Lecture: Wed 10:30-12:30 | Thu 9:00-11:00\n- Tutorial: Wed 14:30-16:00 | Tue 16:00-17:30\n\nRegression\n- Lecture: Sun 9:30-11:30 | Tue 14:00-16:00\n- Tutorial: Wed 16:00-17:30 | Thu 11:00-12:30\n\nOperations Research\n- Lecture: Tue 16:00-18:00 | Sun 17:00-19:00\n- Tutorial: Wed 9:00-10:30 | Sun 12:30-14:00\n\nEconomics\n- Lecture: Wed 17:30-19:00 | Thu 10:30-12:00\n- Tutorial: Tue 18:00-19:30 | Sun 11:00-12:30\n\nPlease give me the single best schedule according to my goal, and tell me how many days I'll be on campus and how much total waiting time there is between classes.",
+  "goal": "min_days_then_waiting",
+  "constraints": {
+    "days_off": [
+      "Mon"
+    ],
+    "earliest_start": "09:00",
+    "day_latest_end": {
+      "Thu": "13:00"
+    }
+  },
+  "courses": [
+    {
+      "name": "Statistics",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Sun",
+              "start": "09:00",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Sun",
+              "start": "11:00",
+              "end": "12:30"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "10:00",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "11:30",
+              "end": "13:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Simulation",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Tue",
+              "start": "09:00",
+              "end": "11:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "12:30",
+              "end": "14:30"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Tue",
+              "start": "11:00",
+              "end": "12:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "09:00",
+              "end": "10:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Databases",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Sun",
+              "start": "12:30",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "08:30",
+              "end": "10:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "12:00",
+              "end": "13:30"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Tue",
+              "start": "12:30",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "15:30",
+              "end": "17:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Human Factors",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Wed",
+              "start": "10:30",
+              "end": "12:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "09:00",
+              "end": "11:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Wed",
+              "start": "14:30",
+              "end": "16:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "16:00",
+              "end": "17:30"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Regression",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Sun",
+              "start": "09:30",
+              "end": "11:30"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Wed",
+              "start": "16:00",
+              "end": "17:30"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "11:00",
+              "end": "12:30"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Operations Research",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Tue",
+              "start": "16:00",
+              "end": "18:00"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "17:00",
+              "end": "19:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Wed",
+              "start": "09:00",
+              "end": "10:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "12:30",
+              "end": "14:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Economics",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Wed",
+              "start": "17:30",
+              "end": "19:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "10:30",
+              "end": "12:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Tue",
+              "start": "18:00",
+              "end": "19:30"
+            }
+          ],
+          [
+            {
+              "day": "Sun",
+              "start": "11:00",
+              "end": "12:30"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}

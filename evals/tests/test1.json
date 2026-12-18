@@ -1,0 +1,220 @@
+{
+  "id": 1,
+  "name": "One solution",
+  "prompt": "I'm a student building my weekly schedule. Each course has lecture groups and tutorial groups. I need to pick exactly one lecture group and one tutorial group for each course (Regression has a lecture only, no tutorial).\n\nMy constraints:\n- I work on Sunday and Monday, so no classes on those days.\n- No classes starting before 10:00.\n- All classes must end by 16:00.\n- No two classes can overlap.\n\nCourses (day, start-end):\n\nStatistics\n- Lecture: Sun 10-12 | Tue 10-12 | Wed 14-16\n- Tutorial: Mon 12-14 | Tue 14-16 | Thu 10-12\n\nSimulation\n- Lecture: Tue 10-12 | Wed 10-12\n- Tutorial: Wed 12-14 | Thu 8-10 | Tue 12-14\n\nDatabases\n- Lecture: Mon 10-13 | Wed 14-17 | Thu 14-16\n- Tutorial: Tue 14-16 | Thu 15-17\n\nHuman Factors\n- Lecture: Tue 16-18 | Wed 12-14\n- Tutorial: Wed 10-12 | Thu 10-12\n\nRegression\n- Lecture: Wed 8-10 | Thu 12-14 | Tue 12-14\n\nPlease give me a valid schedule that meets all the constraints. If there is more than one valid schedule, list all of them. If there is none, tell me and explain why.",
+  "goal": "all_valid",
+  "constraints": {
+    "days_off": [
+      "Sun",
+      "Mon"
+    ],
+    "earliest_start": "10:00",
+    "latest_end": "16:00"
+  },
+  "courses": [
+    {
+      "name": "Statistics",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Sun",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Mon",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Simulation",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Tue",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Wed",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "08:00",
+              "end": "10:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Databases",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Mon",
+              "start": "10:00",
+              "end": "13:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "14:00",
+              "end": "17:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Tue",
+              "start": "14:00",
+              "end": "16:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "15:00",
+              "end": "17:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Human Factors",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Tue",
+              "start": "16:00",
+              "end": "18:00"
+            }
+          ],
+          [
+            {
+              "day": "Wed",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ]
+        ],
+        "Tutorial": [
+          [
+            {
+              "day": "Wed",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "10:00",
+              "end": "12:00"
+            }
+          ]
+        ]
+      }
+    },
+    {
+      "name": "Regression",
+      "parts": {
+        "Lecture": [
+          [
+            {
+              "day": "Wed",
+              "start": "08:00",
+              "end": "10:00"
+            }
+          ],
+          [
+            {
+              "day": "Thu",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ],
+          [
+            {
+              "day": "Tue",
+              "start": "12:00",
+              "end": "14:00"
+            }
+          ]
+        ]
+      }
+    }
+  ]
+}
