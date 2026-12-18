@@ -110,6 +110,10 @@ Share links contain only what you choose to share.
 After your first schedule, a one-time card asks "How useful was this? 1-5". If you answer, only the
 rating and your optional comment go to the app's Google Form. No schedule, name or tracking data is sent.
 
+## Research
+
+Before building the agent, I tested whether LLMs can build a timetable on their own. [See the results](experiments/llm-only-scheduling/README.md).
+
 ## Roadmap
 
 Next up, ranked with RICE scoring (full detail in **[ROADMAP.md](ROADMAP.md)**):
