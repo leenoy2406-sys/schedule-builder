@@ -138,6 +138,14 @@ def test_wrong_count():
     assert has(check(T(2), {"schedules": [TEST1]}), "wrong count of valid schedules")
 
 
+def test_empty_answer():
+    # An empty or unparsed answer must fail every test, also test 2 (no solution).
+    for n in range(1, 6):
+        assert has(check(T(n), {}), "no answer:"), f"test {n} accepted an empty answer"
+    # Saying "no solution" explicitly is still correct for test 2.
+    assert check(T(2), {"schedules": []}) == []
+
+
 def test_wrong_optimum():
     # A valid but worse test 5 schedule: Regression tutorial on Thursday instead of Tuesday.
     worse = [p for p in TEST5 if (p["course"], p["part"]) != ("Regression", "Tutorial")]

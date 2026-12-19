@@ -5,7 +5,7 @@ Usage:
     errors = check(load_test("tests/test5.json"), answer)   # [] means correct
 
 An answer is a dict:
-    {"schedules": [schedule, ...],       # one schedule per valid option ([] = "no solution")
+    {"schedules": [schedule, ...],       # required: one per valid option ([] = "no solution")
      "claimed_count": 5,                 # optional: how many valid schedules the model says exist
      "claimed_days": 3,                  # optional: days on campus the model reports
      "claimed_waiting": 90}              # optional: minutes of waiting the model reports
@@ -168,7 +168,11 @@ def as_key(schedule):
 
 def check(test, answer):
     """All errors in an answer. An empty list means the answer is correct."""
-    schedules = answer.get("schedules", [])
+    # "No solution" must be said out loud with "schedules": []. A missing list means
+    # the model gave no answer (or it could not be parsed), and that is never correct.
+    if answer.get("schedules") is None:
+        return ["no answer: the \"schedules\" list is missing"]
+    schedules = answer["schedules"]
     errors = []
 
     # 1. each schedule on its own
