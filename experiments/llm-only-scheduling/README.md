@@ -88,7 +88,7 @@ One small issue: in test 5, one step in Claude's reasoning was imprecise. The fi
 
 The question changed. It is no longer "Can an LLM build a schedule?" It is "Can a student trust it every time?"
 
-So the agent is built this way:
+So the agent will be built this way:
 
 - **Claude understands the request.** "I work Sunday and Monday and want to finish early" becomes hard and soft constraints.
 - **The solver builds and ranks the schedules.** It checks every combination, so the result is guaranteed, not likely.
