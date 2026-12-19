@@ -113,6 +113,8 @@ rating and your optional comment go to the app's Google Form. No schedule, name 
 
 Before building the agent, I tested whether LLMs can build a timetable on their own. [See the results](experiments/llm-only-scheduling/README.md).
 
+I also built one tool and tested whether an agent really uses it. [See agent-lab](agent-lab/README.md).
+
 ## Roadmap
 
 Next up, ranked with RICE scoring (full detail in **[ROADMAP.md](ROADMAP.md)**):
@@ -134,7 +136,3 @@ Read **[CLAUDE.md](CLAUDE.md)** first. The key rules:
 
 To test locally, open `index.html` in a browser. To test share links, serve the folder:
 `python3 -m http.server`, then open http://localhost:8000.
-
-## License
-
-No license has been chosen yet. <!-- TODO: add a LICENSE file (for example MIT) -->
