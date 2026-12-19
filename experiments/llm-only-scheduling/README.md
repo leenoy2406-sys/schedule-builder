@@ -36,6 +36,7 @@ Any of these, even if the rest of the answer is right:
 - a missing class
 - a wrong count of valid schedules, or a wrong "best" schedule
 - a claim that contradicts the answer's own table
+- a final table that the model corrects halfway through
 
 ## The five tests
 
@@ -53,12 +54,14 @@ Tests 1 to 4 were written by hand. Test 5 was generated in code with random time
 
 | Test | Runs per model | Claude | Gemini | ChatGPT (free) |
 |---|---|---|---|---|
-| 1. One solution | 2 | ✅ ✅ | ✅ ✅ | ✅ ✅ (run 1 corrected itself mid-table) |
+| 1. One solution | 2 | ✅ ✅ | ✅ ✅ | ⚠️ ✅ |
 | 2. No solution | 1 | ✅ | ✅ | ✅ |
 | 3. Five solutions | 2 | ✅ ✅ | ✅ ✅ | ⚠️ ⚠️ |
 | 4. Optimization | 2 | ✅ ✅ | ✅ ✅ | ✅ ✅ |
 | 5. Large and messy | 1 | ✅ | ✅ | ❌ |
 | **Runs with an error** | | **0 / 8** | **0 / 8** | **4 / 8** |
+
+✅ no error · ⚠️ the right groups, but an error in the presentation or the explanation · ❌ an invalid answer
 
 ### ChatGPT's errors, in detail
 
