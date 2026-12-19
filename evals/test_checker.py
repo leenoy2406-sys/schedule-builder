@@ -150,8 +150,35 @@ def test_wrong_optimum():
     # A valid but worse test 5 schedule: Regression tutorial on Thursday instead of Tuesday.
     worse = [p for p in TEST5 if (p["course"], p["part"]) != ("Regression", "Tutorial")]
     worse.append(pick("Regression", "Tutorial", "Thu 09:30-11:00"))  # adds a 4th day
-    errors = check(T(5), {"schedules": [worse]})
+    # The claims match this schedule (4 days, 180 minutes), so only the optimum is wrong.
+    errors = check(T(5), {"schedules": [worse], "claimed_days": 4, "claimed_waiting": 180})
     assert errors and all(e.startswith("wrong optimum") for e in errors), errors
+
+
+def test_duplicate_schedule():
+    # All 5 schedules are there, but the first one is listed twice.
+    sch = test3_schedules()
+    errors = check(T(3), {"schedules": sch + [sch[0]], "claimed_count": 5})
+    assert errors == ["duplicate schedule: 6 listed, only 5 different"], errors
+
+
+def test_missing_claim():
+    # Tests 4 and 5 ask for days and waiting time, so leaving them out is an error.
+    for n, best in ((4, TEST4), (5, TEST5)):
+        errors = check(T(n), {"schedules": [best]})
+        assert len(errors) == 2 and all(e.startswith("missing claim:") for e in errors), errors
+
+
+def test_time_formats():
+    # A bare hour is fine: "14" means "14:00".
+    short = [{**p, "sessions": [{**s, "start": s["start"].split(":")[0], "end": s["end"].split(":")[0]}
+                                for s in p["sessions"]]} for p in TEST1]
+    assert check(T(1), {"schedules": [short]}) == []
+    # An unreadable time is reported as an error, not a crash.
+    for bad_time in ("noon", "25:00"):
+        bad = TEST1[:-1] + [{"course": "Regression", "part": "Lecture",
+                             "sessions": [{"day": "Thu", "start": bad_time, "end": "14:00"}]}]
+        assert has(check(T(1), {"schedules": [bad]}), "unreadable time:")
 
 
 def test_wrong_claim():

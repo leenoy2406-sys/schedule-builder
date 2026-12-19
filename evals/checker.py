@@ -7,8 +7,8 @@ Usage:
 An answer is a dict:
     {"schedules": [schedule, ...],       # required: one per valid option ([] = "no solution")
      "claimed_count": 5,                 # optional: how many valid schedules the model says exist
-     "claimed_days": 3,                  # optional: days on campus the model reports
-     "claimed_waiting": 90}              # optional: minutes of waiting the model reports
+     "claimed_days": 3,                  # days on campus, required in optimization tests
+     "claimed_waiting": 90}              # minutes of waiting, required in optimization tests
 A schedule is a list of picks:
     {"course": "Statistics", "part": "Lecture",
      "sessions": [{"day": "Wed", "start": "14:00", "end": "16:00"}]}
@@ -19,9 +19,12 @@ import json
 # ---------- small helpers ----------
 
 def minutes(hhmm):
-    """'9:30' -> 570"""
-    h, m = hhmm.split(":")
-    return int(h) * 60 + int(m)
+    """'9:30' -> 570. A bare hour is a full hour: '14' -> 840."""
+    h, _, m = str(hhmm).strip().partition(":")
+    h, m = int(h), int(m or 0)
+    if not (0 <= h <= 23 and 0 <= m <= 59):
+        raise ValueError(f"not a time: {hhmm}")
+    return h * 60 + m
 
 
 def session_key(s):
@@ -123,6 +126,20 @@ def rank(schedule):
 
 # ---------- the checker ----------
 
+def time_errors(schedules):
+    """Times that cannot be read, such as 'noon' or '25:00'."""
+    errors = []
+    for n, sch in enumerate(schedules, 1):
+        for p in sch:
+            for s in p["sessions"]:
+                for t in (s["start"], s["end"]):
+                    try:
+                        minutes(t)
+                    except ValueError:
+                        errors.append(f"schedule {n}: unreadable time: {p['course']} {p['part']}, '{t}'")
+    return errors
+
+
 def check_schedule(test, schedule):
     """Errors inside one proposed schedule (no answer key needed)."""
     errors = []
@@ -173,7 +190,9 @@ def check(test, answer):
     if answer.get("schedules") is None:
         return ["no answer: the \"schedules\" list is missing"]
     schedules = answer["schedules"]
-    errors = []
+    errors = time_errors(schedules)
+    if errors:
+        return errors  # the other checks need readable times
 
     # 1. each schedule on its own
     for n, sch in enumerate(schedules, 1):
@@ -182,9 +201,9 @@ def check(test, answer):
     # 2. claims that must match the answer's own schedule
     if schedules and ("claimed_days" in answer or "claimed_waiting" in answer):
         days, waiting = days_and_waiting([session_key(s) for p in schedules[0] for s in p["sessions"]])
-        if answer.get("claimed_days", days) != days:
+        if answer.get("claimed_days") not in (None, days):
             errors.append(f"wrong claim: says {answer['claimed_days']} days, its schedule has {days}")
-        if answer.get("claimed_waiting", waiting) != waiting:
+        if answer.get("claimed_waiting") not in (None, waiting):
             errors.append(f"wrong claim: says {answer['claimed_waiting']} min waiting, "
                           f"its schedule has {waiting}")
 
@@ -192,11 +211,16 @@ def check(test, answer):
     key = all_valid_schedules(test)
     if test["goal"] == "all_valid":
         proposed = {as_key(s) for s in schedules}
+        if len(proposed) < len(schedules):
+            errors.append(f"duplicate schedule: {len(schedules)} listed, only {len(proposed)} different")
         claimed = answer.get("claimed_count", len(schedules))
         if claimed != len(key) or proposed != set(key):
             errors.append(f"wrong count of valid schedules: answer has {len(proposed)}"
                           f" (claims {claimed}), the correct number is {len(key)}")
     else:  # min_days_then_waiting
+        for claim, label in (("claimed_days", "days on campus"), ("claimed_waiting", "waiting time")):
+            if schedules and answer.get(claim) is None:
+                errors.append(f"missing claim: the answer does not state the {label}")
         best = min(rank(s) for s in key)
         if not schedules:
             errors.append("wrong optimum: no schedule given, but valid schedules exist")
