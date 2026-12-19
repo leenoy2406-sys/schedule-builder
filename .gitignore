@@ -2,3 +2,4 @@
 __pycache__/
 # Eval run output (raw replies and summaries) stays local
 evals/results/
+.venv/
