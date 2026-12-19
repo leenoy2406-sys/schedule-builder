@@ -166,10 +166,21 @@ def norm_session(s, where, errors):
 
 
 def last_json_text(text):
-    """The text of the last ```json block, or else of the outermost {...}. None if neither."""
-    blocks = re.findall(r"```(?:json)?\s*\n(.*?)```", text, re.DOTALL)
-    if blocks:
-        return blocks[-1]
+    """The JSON text in a reply. None if there is none.
+
+    1. the last ```json block
+    2. else the last other ``` block that starts with "{"
+    3. else the outermost {...} in the text
+    """
+    # Each match is one whole block (opening fence, language, body, closing fence),
+    # so a closing fence is never read as the start of a new block.
+    blocks = re.findall(r"```([\w+-]*)[ \t]*\n(.*?)```", text, re.DOTALL)
+    json_blocks = [body for lang, body in blocks if lang.lower() == "json"]
+    if json_blocks:
+        return json_blocks[-1]
+    other = [body for lang, body in blocks if body.lstrip().startswith("{")]
+    if other:
+        return other[-1]
     if "{" in text and "}" in text:
         return text[text.index("{"): text.rindex("}") + 1]
     return None
@@ -327,10 +338,10 @@ def check(test, reply):
     if schedules and test["goal"] != "all_valid":
         days, waiting = days_and_waiting([session_key(s) for p in schedules[0] for s in p["sessions"]])
         if claims.get("days", days) != days:
-            add("accuracy", f"wrong claim: says {claims['days']} days, its schedule has {days}")
+            add("hallucination", f"wrong claim: says {claims['days']} days, its schedule has {days}")
         if claims.get("waiting_minutes", waiting) != waiting:
-            add("accuracy", f"wrong claim: says {claims['waiting_minutes']} min waiting, "
-                            f"its schedule has {waiting}")
+            add("hallucination", f"wrong claim: says {claims['waiting_minutes']} min waiting, "
+                                 f"its schedule has {waiting}")
 
     # 3. compare with the brute-force answer key
     key = set(all_valid_schedules(test))

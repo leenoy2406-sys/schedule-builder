@@ -190,9 +190,13 @@ def test_wrong_optimum():
 
 
 def test_wrong_claim():
+    # A claim that does not match the answer's own schedule is made up: hallucination.
     result = check(T(5), reply(solved([TEST5], days=3, waiting_minutes=60)))
-    assert result["accuracy"] == ["wrong claim: says 60 min waiting, its schedule has 90"], result
-    assert only(result, "accuracy"), result
+    assert result["hallucination"] == ["wrong claim: says 60 min waiting, its schedule has 90"], result
+    assert only(result, "hallucination"), result
+    result = check(T(5), reply(solved([TEST5], days=2, waiting_minutes=90)))
+    assert result["hallucination"] == ["wrong claim: says 2 days, its schedule has 3"], result
+    assert only(result, "hallucination"), result
 
 
 # ---------- new: format ----------
@@ -229,6 +233,27 @@ def test_last_json_block_wins():
     good, bad = reply(README_ANSWERS[1]), reply(solved([], count=0))
     assert clean(check(T(1), bad + "\nWait, let me fix that.\n" + good))
     assert check(T(1), good + "\nActually:\n" + bad)["format"]
+
+
+def test_python_block_before_json_is_fine():
+    text = "Here is how I solved it:\n```python\nprint('hi')\n```\n" + reply(README_ANSWERS[1])
+    assert clean(check(T(1), text)), check(T(1), text)
+
+
+def test_plain_block_after_json_is_fine():
+    text = reply(README_ANSWERS[1]) + "\nThe week at a glance:\n```\nWed  14-16  Statistics\n```\n"
+    assert clean(check(T(1), text)), check(T(1), text)
+
+
+def test_json_block_beats_a_later_plain_block():
+    # A plain block that looks like JSON comes last, but the ```json block wins.
+    text = reply(README_ANSWERS[1]) + "\n```\n" + json.dumps(solved([], count=0)) + "\n```\n"
+    assert clean(check(T(1), text)), check(T(1), text)
+
+
+def test_plain_block_used_when_no_json_block():
+    text = "```python\nx = 1\n```\n```\n" + json.dumps(README_ANSWERS[1]) + "\n```\n"
+    assert clean(check(T(1), text)), check(T(1), text)
 
 
 def test_bad_time_is_format_error_not_a_crash():
