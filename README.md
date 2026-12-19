@@ -8,7 +8,6 @@ throws out the clashes, and shows your 5 best weeks, ranked by what you care abo
 (the AI assistant and mic work when the app is opened on claude.ai)
 
 ![Main screen: best schedule with score, badges and week grid](docs/screenshots/main.png)
-<!-- TODO: add screenshot (desktop, 1280px wide) -->
 
 ---
 
@@ -51,12 +50,12 @@ Doing it on paper is slow and error-prone:
 
 <table>
 <tr>
-<td><img src="docs/screenshots/explain.png" alt="Why nothing fits: reasons and suggestions"><br><sub>Why nothing fits <!-- TODO --></sub></td>
-<td><img src="docs/screenshots/preview.png" alt="Live input preview with a red warning"><br><sub>Live input preview <!-- TODO --></sub></td>
+<td><img src="docs/screenshots/explain.png" alt="Why nothing fits: reasons and suggestions"><br><sub>Why nothing fits</sub></td>
+<td><img src="docs/screenshots/preview.png" alt="Live input preview with a red warning"><br><sub>Live input preview</sub></td>
 </tr>
 <tr>
-<td><img src="docs/screenshots/compare.png" alt="Free together bands with a friend"><br><sub>Free together <!-- TODO --></sub></td>
-<td><img src="docs/screenshots/mobile.png" alt="Mobile view" width="260"><br><sub>Mobile <!-- TODO --></sub></td>
+<td><img src="docs/screenshots/compare.png" alt="Free together bands with a friend"><br><sub>Free together</sub></td>
+<td><img src="docs/screenshots/mobile.png" alt="Mobile view" width="260"><br><sub>Mobile</sub></td>
 </tr>
 </table>
 
