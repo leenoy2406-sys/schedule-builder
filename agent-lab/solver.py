@@ -1,4 +1,5 @@
 """Runs the app's own solver. The JavaScript is read from ../index.html, so there is no second copy of the rules."""
+import atexit
 import json
 import re
 from functools import lru_cache
@@ -50,6 +51,7 @@ def engine():
     if changed != 1:
         raise RuntimeError("could not find the break penalty in index.html, so agent-lab/solver.py needs an update")
     js = MiniRacer()
+    atexit.register(js.close)  # without this, Python can hang on exit
     js.eval("const run=(()=>{" + code + score_of[0] + RUN + "})();0")
     return js
 
