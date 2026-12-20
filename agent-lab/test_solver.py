@@ -1,4 +1,7 @@
 """Tests for the link to the app's solver. Run: python test_solver.py"""
+import json
+from pathlib import Path
+
 from clash import find_clashes
 from solver import build_schedule
 
@@ -74,5 +77,32 @@ for bad in (dict(courses=""), dict(courses="nothing here"), dict(courses=one, ea
     except ValueError:
         continue
     raise AssertionError(f"accepted bad input: {bad}")
+
+
+def solve_eval(number, **settings):
+    """Run one of the eval tests through the solver, with few days and no gaps."""
+    path = Path(__file__).resolve().parent.parent / "evals" / "tests" / f"test{number}.json"
+    test = json.loads(path.read_text(encoding="utf-8"))
+    rules, lines = test["constraints"], []
+    for course in test["courses"]:
+        lines.append(course["name"])
+        for part, groups in course["parts"].items():
+            lines.append(f"{part}: " + " | ".join(
+                ", ".join(f"{s['day']} {s['start']}-{s['end']}" for s in group) for group in groups))
+    # The tool has no finish time per day, so "leave by 13:00 on Thursday" is a commitment from 13:00.
+    leave = "\n".join(f"Leave: {day} {end}-22:00" for day, end in rules["day_latest_end"].items())
+    r = build_schedule("\n".join(lines), leave, earliest_start=rules["earliest_start"],
+                       free_days=rules["days_off"], fewer_days=True, no_gaps=True, **settings)
+    assert r["search_complete"] and not r["input_problems"]
+    best = r["schedules"][0]
+    assert find_clashes(as_classes(best)) == []
+    return best["campus_days"], best["gap_hours"] * 60
+
+
+# ignore_breaks: days on campus and waiting minutes of the best schedule.
+assert solve_eval(4, ignore_breaks=True) == (3, 0)
+assert solve_eval(5, ignore_breaks=True) == (3, 90)
+# Off by default, and it must not leak from the calls above: the break penalty still decides test 4.
+assert solve_eval(4) == solve_eval(4, ignore_breaks=False) == (3, 30)
 
 print("All tests passed")

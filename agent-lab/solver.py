@@ -15,6 +15,8 @@ DAYS = ("Sun", "Mon", "Tue", "Wed", "Thu", "Fri")
 # Everything from the first line of the app's script up to solve(), which is where the page itself takes over.
 CORE = re.compile(r"<script>\s*\{\s*(const DAYS=.*?)^let inputErrs=", re.S | re.M)
 SCORE_OF = re.compile(r"^const scoreOf=.*$", re.M)
+# The penalty for a long day with no 30-minute break. Only the copy in memory is changed, so ignore_breaks can turn it off.
+BREAK_PENALTY = re.compile(r"\+noBreak\*([\d.]+)")
 
 # Same steps as solve() in the app, but it returns data instead of drawing the page.
 RUN = """
@@ -44,8 +46,11 @@ def engine():
     core, score_of = CORE.search(page), SCORE_OF.search(page)
     if not core or not score_of:
         raise RuntimeError("could not find the solver in index.html, so agent-lab/solver.py needs an update")
+    code, changed = BREAK_PENALTY.subn(r"+noBreak*(P.ignoreBreaks?0:\1)", core[1])
+    if changed != 1:
+        raise RuntimeError("could not find the break penalty in index.html, so agent-lab/solver.py needs an update")
     js = MiniRacer()
-    js.eval("const run=(()=>{" + core[1] + score_of[0] + RUN + "})();0")
+    js.eval("const run=(()=>{" + code + score_of[0] + RUN + "})();0")
     return js
 
 
@@ -90,7 +95,7 @@ def saturday_lines(text):
 
 def build_schedule(courses, fixed="", earliest_start="7:00", latest_end="22:00", free_days=(),
                    free_days_flexible=False, time_of_day="any", fewer_days=False, no_gaps=False,
-                   preferred_lecturers=(), avoided_lecturers=()):
+                   preferred_lecturers=(), avoided_lecturers=(), ignore_breaks=False):
     """Return the app's best schedules, or its reasons when nothing fits."""
     start, end = minutes(earliest_start), minutes(latest_end)
     if start >= end:
@@ -104,7 +109,8 @@ def build_schedule(courses, fixed="", earliest_start="7:00", latest_end="22:00",
     prefs = {"pref": time_of_day, "fewDays": fewer_days, "noGaps": no_gaps, "minS": start, "maxE": end,
              "like": [x.strip() for x in preferred_lecturers if x.strip()],
              "avoid": [x.strip() for x in avoided_lecturers if x.strip()],
-             "free": [DAYS.index(day) for day in free_days], "freeSoft": free_days_flexible}
+             "free": [DAYS.index(day) for day in free_days], "freeSoft": free_days_flexible,
+             "ignoreBreaks": ignore_breaks}
     args = ",".join(json.dumps(x) for x in (courses, fixed, prefs))
     out = json.loads(engine().eval(f"JSON.stringify(run({args}))"))
 

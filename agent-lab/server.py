@@ -47,6 +47,7 @@ def build_schedule(
     no_gaps: bool = False,
     preferred_lecturers: list[str] = [],
     avoided_lecturers: list[str] = [],
+    ignore_breaks: bool = False,
 ) -> dict:
     """Build the best weekly schedules from course groups, using the Schedule Builder solver.
 
@@ -60,6 +61,8 @@ def build_schedule(
     fixed: other commitments, one per line, like "Work: Thu 9-17". Classes never overlap them.
     Days are Sun to Fri. Use 24-hour times. English and Hebrew both work.
     free_days are a hard rule unless free_days_flexible is true.
+    ignore_breaks: by default, long days with no 30-minute break score lower. Set it to true only when the user
+    does not mind such days, for example when they want as little waiting time as possible.
 
     Returns up to 5 schedules, best first. If found is false, reasons and suggestions say why and what to change.
     Always tell the user about input_problems (text that was not read), and if search_complete is false,
@@ -67,7 +70,8 @@ def build_schedule(
     """
     try:
         return solver.build_schedule(courses, fixed, earliest_start, latest_end, free_days, free_days_flexible,
-                                     time_of_day, fewer_days, no_gaps, preferred_lecturers, avoided_lecturers)
+                                     time_of_day, fewer_days, no_gaps, preferred_lecturers, avoided_lecturers,
+                                     ignore_breaks)
     except ValueError as error:
         raise ToolError(str(error))
 
