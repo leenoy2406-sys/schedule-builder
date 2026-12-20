@@ -27,6 +27,15 @@ That rule only works if the agent really calls the code. So before building more
 
 The tool description tells the agent to use it "whenever the user asks if classes clash or fit together".
 
+### Added after the experiment: `build_schedule`
+
+The server now has a second tool, which builds full schedules with the app's own solver. The results below were measured before it was added, with only `check_clash` connected.
+
+| File | What it does |
+|---|---|
+| `solver.py` | Reads the solver from `../index.html` and runs it, so the app and the agent share the same rules |
+| `test_solver.py` | Tests for the solver link, including no solution, Hebrew input and text it cannot read |
+
 ## Method
 
 - 10 questions, the same in both rounds. The expected answers were set before the runs, and questions 1 to 8 were checked with `clash.py`.
